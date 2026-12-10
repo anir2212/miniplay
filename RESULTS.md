@@ -10,6 +10,8 @@ The guarded seed command inserted 80 synthetic runs directly into SQL and the sc
 
 This closes the local browser-to-real-services functional gap. It uses synthetic players on one machine and does not establish load capacity, real-player detection, production security, cluster deployment or a real-network release.
 
+On 10 December, after these scored runs, the two checkers gained a fresh-checkout setup fix: they resolve an installed `go` when the ignored local toolchain is absent and create the ignored `.cache` directory before use. The saved scored results and frozen protocols were not rerun or changed for this fix.
+
 ## Full-stack flag path, 8 December 2026
 
 The [protocol](docs/FULL_STACK_FLAG_PROTOCOL.md) was committed at `9e278c7` before the first run; the checker was committed at `231cc41` before scoring. The first four saved attempts did **not** pass. The first reached the doubled score and live frame but published/processed **0/2** events because Kafka had no score topic. The next attempts reused Redis users and scores, so `ZADD GT CH` correctly emitted no change notification; one also exposed that a single-node Kafka broker needs `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1` for its consumer group. These setup failures remain in [first](evidence/full_stack_flag_2026-12-07_first.json), [second](evidence/full_stack_flag_2026-12-07_second.json), [third](evidence/full_stack_flag_2026-12-07_third.json) and [fourth](evidence/full_stack_flag_2026-12-08_fourth.json) evidence. The checker now creates topics and refuses a nonempty disposable Redis database.

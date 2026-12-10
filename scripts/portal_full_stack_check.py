@@ -127,6 +127,7 @@ def run(label: str) -> int:
         return 2
 
     work = ROOT / ".cache" / f"portal-full-stack-{os.getpid()}"
+    work.parent.mkdir(exist_ok=True)
     work.mkdir()
     pg_data = work / "pg"
     processes: list[tuple[subprocess.Popen, object]] = []

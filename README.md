@@ -31,6 +31,8 @@ The server can reject a score that does not match the submitted taps. It cannot 
 
 [RESULTS.md](RESULTS.md) gives the dates, commands and exact boundaries for these checks.
 
+The two full-stack Python checkers use an ignored local `.toolchain/go/bin/go` when present or a compatible `go` on `PATH`, and create their ignored `.cache` directory before building. This setup fix followed the scored December runs; it did not change their saved outcomes.
+
 ## Run locally
 
 You need Go (version in go.mod), Node.js, Flutter SDK; PostgreSQL, Kafka, and Redis for the full service path.

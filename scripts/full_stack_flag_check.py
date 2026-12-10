@@ -20,7 +20,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 PG_BIN = Path("/opt/homebrew/opt/postgresql@18/bin")
-GO = ROOT / ".toolchain/go/bin/go"
+LOCAL_GO = ROOT / ".toolchain/go/bin/go"
+GO = LOCAL_GO if LOCAL_GO.is_file() else Path(shutil.which("go") or "/nonexistent/go")
 EVIDENCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "evidence/full_stack_flag_2026-12-07.json"
 PG_PORT = 55435
 BASE = "http://127.0.0.1:18080"
@@ -77,7 +78,9 @@ def main():
         "checks": {},
         "status": "started",
     }
-    work = Path(tempfile.mkdtemp(prefix="full-stack-flag.", dir=ROOT / ".cache"))
+    cache_root = ROOT / ".cache"
+    cache_root.mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="full-stack-flag.", dir=cache_root))
     processes = []
     pg_started = False
     pg_data = work / "pg"
