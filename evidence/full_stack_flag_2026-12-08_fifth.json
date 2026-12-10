@@ -1,0 +1,187 @@
+{
+  "protocol": "docs/FULL_STACK_FLAG_PROTOCOL.md",
+  "commit_before_run": "82af31d241a6640f479b39eddd0df2667b5416bf",
+  "date": "2026-12-08",
+  "scope": "one local Mac, synthetic demo users; fresh PostgreSQL, Redis and Kafka",
+  "containers": [
+    "miniplay-redis-full-20261207",
+    "miniplay-kafka-full-20261207"
+  ],
+  "checks": {
+    "admin_initial": {
+      "missing_token_status": 401,
+      "flag": {
+        "game": "rhythm",
+        "doublePoints": false,
+        "version": 1,
+        "updatedAt": "2026-12-08T00:03:30.260222+08:00"
+      }
+    },
+    "flag_off": {
+      "user": "full-flag-off",
+      "game": "rhythm",
+      "socketHeldMs": 0,
+      "initialFrameScore": null,
+      "session": {
+        "status": 200,
+        "body": {
+          "runId": "q-N0vub7gmmPntTyHI8lYQ",
+          "seed": "q-N0vub7gmmPntTyHI8lYQ",
+          "expiresAt": 1796659533679
+        }
+      },
+      "runId": "q-N0vub7gmmPntTyHI8lYQ",
+      "expectedScore": 30,
+      "score": {
+        "status": 200,
+        "body": {
+          "runId": "q-N0vub7gmmPntTyHI8lYQ",
+          "user": "full-flag-off",
+          "game": "rhythm",
+          "score": 30,
+          "baseScore": 30,
+          "multiplier": 1,
+          "flagVersion": 1,
+          "durationMs": 10000,
+          "submittedAt": "2026-12-08T00:03:43.89104+08:00"
+        }
+      },
+      "duplicate": {
+        "status": 409,
+        "body": {
+          "error": "run already submitted"
+        }
+      },
+      "frameScore": 30,
+      "frameAfterScoreMs": 6,
+      "frameLeaders": 1
+    },
+    "flag_on": {
+      "toggle": {
+        "changed": true,
+        "flag": {
+          "game": "rhythm",
+          "doublePoints": true,
+          "version": 2,
+          "updatedAt": "2026-12-08T00:03:43.913144+08:00"
+        },
+        "flagMaxStalenessSeconds": 5
+      },
+      "play": {
+        "user": "full-flag-on",
+        "game": "rhythm",
+        "socketHeldMs": 0,
+        "initialFrameScore": null,
+        "session": {
+          "status": 200,
+          "body": {
+            "runId": "MqEcSfXbMWbJ9zh0xWN3Ag",
+            "seed": "MqEcSfXbMWbJ9zh0xWN3Ag",
+            "expiresAt": 1796659549142
+          }
+        },
+        "runId": "MqEcSfXbMWbJ9zh0xWN3Ag",
+        "expectedScore": 30,
+        "score": {
+          "status": 200,
+          "body": {
+            "runId": "MqEcSfXbMWbJ9zh0xWN3Ag",
+            "user": "full-flag-on",
+            "game": "rhythm",
+            "score": 60,
+            "baseScore": 30,
+            "multiplier": 2,
+            "flagVersion": 2,
+            "durationMs": 10000,
+            "submittedAt": "2026-12-08T00:03:59.352457+08:00"
+          }
+        },
+        "duplicate": {
+          "status": 409,
+          "body": {
+            "error": "run already submitted"
+          }
+        },
+        "frameScore": 60,
+        "frameAfterScoreMs": 6,
+        "frameLeaders": 2
+      }
+    },
+    "event_counts": "2|2",
+    "durability": {
+      "scores": [
+        {
+          "user_id": "full-flag-off",
+          "score": 30,
+          "base_score": 30,
+          "multiplier": 1,
+          "flag_version": 1
+        },
+        {
+          "user_id": "full-flag-on",
+          "score": 60,
+          "base_score": 30,
+          "multiplier": 2,
+          "flag_version": 2
+        }
+      ],
+      "daily_stats": [
+        {
+          "game": "rhythm",
+          "accepted": 2,
+          "rejected": 0,
+          "score_sum": 90
+        }
+      ],
+      "audit": [
+        {
+          "action": "feature_flag.double_points.set",
+          "game": "rhythm",
+          "before_value": {
+            "version": 1,
+            "doublePoints": false
+          },
+          "after_value": {
+            "version": 2,
+            "doublePoints": true
+          }
+        }
+      ],
+      "rest_board": {
+        "leaders": [
+          {
+            "user": "full-flag-on",
+            "score": 60
+          },
+          {
+            "user": "full-flag-off",
+            "score": 30
+          }
+        ],
+        "myRank": null
+      },
+      "redis_all_time": [
+        "full-flag-off",
+        "30",
+        "full-flag-on",
+        "60"
+      ]
+    },
+    "redis_tests": [
+      "--- PASS: TestRedisBoardRecoveryIntegration (0.03s)",
+      "--- PASS: TestRedisBoardPublishesOnlyChangesIntegration (0.51s)",
+      "--- PASS: TestRedisRanksIntegration (0.01s)"
+    ]
+  },
+  "status": "passed",
+  "free_kib_before": 16446092,
+  "versions": {
+    "postgres": "postgres (PostgreSQL) 18.6 (Homebrew)",
+    "go": "go version go1.27.2 darwin/arm64",
+    "redis": "redis:7.4-alpine",
+    "kafka": "apache/kafka:3.9.1"
+  },
+  "migrations": "2026/12/08 00:03:30 applied 3 migrations",
+  "free_kib_after": 16373900,
+  "disposable_postgres_stopped": true
+}

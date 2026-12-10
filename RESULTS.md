@@ -1,11 +1,39 @@
 # Measured results and acceptance
 
+Commit IDs in dated experiment records refer to the local implementation repository; this public snapshot has a separate Git history.
+
+## React portal on the full local stack, 9 December 2026
+
+The [frozen protocol](docs/PORTAL_FULL_STACK_PROTOCOL.md) was committed at `20517f5` and its [checker](scripts/portal_full_stack_check.py) at `253b477` before scoring. The [first attempt](evidence/portal_full_stack_first_2026-12-09.json) was invalid before service startup: sandboxed socket binds and Docker image inspection reported unavailable dependencies. The same host checks outside that sandbox found free ports and both cached images. The [second attempt](evidence/portal_full_stack_second_2026-12-09.json) passed against fresh PostgreSQL 18.6, Redis 7.4, Kafka 3.9.1, the real gateway, session, score, leaderboard and admin services, outbox publisher, stats worker and headless Chrome. The unchanged React portal suite passed **3/3**; [desktop](evidence/portal_full_stack_second_2026-12-09/portal_desktop.png) and [phone-width](evidence/portal_full_stack_second_2026-12-09/portal_phone_width.png) screenshots were saved.
+
+The guarded seed command inserted 80 synthetic runs directly into SQL and the scanner raised 3 review flags; these rows are separate from the browser Kafka path. The browser created five accepted `browser-*` scores, including 30 → 60 and 180 → 360 with double points. All five satisfied stored score = base × multiplier and each had a published outbox event and processed event. Rhythm `daily_stats` rose from **40 / 2,730** accepted/sum to **45 / 3,240**; Reflex stayed **40 / 4,020**. Redis held the 60-point doubled run and the REST board returned its rank. Four admin audit rows recorded portal/API flag changes. The checker stopped its own Go processes and Redis/Kafka containers and removed its PostgreSQL directory. It recorded 8,083,024 KiB free before and 7,033,676 KiB after on a shared host; that difference is not attributed solely to this run.
+
+This closes the local browser-to-real-services functional gap. It uses synthetic players on one machine and does not establish load capacity, real-player detection, production security, cluster deployment or a real-network release.
+
+On 10 December, after these scored runs, the two checkers gained a fresh-checkout setup fix: they resolve an installed `go` when the ignored local toolchain is absent and create the ignored `.cache` directory before use. The saved scored results and frozen protocols were not rerun or changed for this fix.
+
+## Full-stack flag path, 8 December 2026
+
+The [protocol](docs/FULL_STACK_FLAG_PROTOCOL.md) was committed at `9e278c7` before the first run; the checker was committed at `231cc41` before scoring. The first four saved attempts did **not** pass. The first reached the doubled score and live frame but published/processed **0/2** events because Kafka had no score topic. The next attempts reused Redis users and scores, so `ZADD GT CH` correctly emitted no change notification; one also exposed that a single-node Kafka broker needs `KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1` for its consumer group. These setup failures remain in [first](evidence/full_stack_flag_2026-12-07_first.json), [second](evidence/full_stack_flag_2026-12-07_second.json), [third](evidence/full_stack_flag_2026-12-07_third.json) and [fourth](evidence/full_stack_flag_2026-12-08_fourth.json) evidence. The checker now creates topics and refuses a nonempty disposable Redis database.
+
+The [fifth run](evidence/full_stack_flag_2026-12-08_fifth.json), from commit `82af31d`, passed on a **fresh** PostgreSQL 18.6 cluster, Redis 7.4 and Kafka 3.9.1 single-node broker. Real Go binaries ran for the gateway, session, score, leaderboard, admin, outbox publisher and stats worker. The driver called the admin API and `cmd/e2e-probe`; it did not drive the React portal or a phone. All identities and taps were synthetic.
+
+| Check | Saved result |
+|---|---|
+| Admin boundary | Missing token 401; initial rhythm flag off at version 1; authenticated toggle on created version 2 and one audit row |
+| Off then on | Base 30 → accepted 30 (multiplier 1, version 1); base 30 → accepted 60 (multiplier 2, version 2); both replays 409 |
+| Live and stored boards | WebSocket frame 30 then 60; REST board ranked 60 above 30; Redis all-time set held both exact scores |
+| Durable events | 2/2 outbox rows published, 2/2 events processed; `daily_stats` accepted 2, rejected 0, score sum 90; both `scores` rows obeyed base × multiplier |
+| Redis opt-in tests | `TestRedisBoardRecoveryIntegration`, `TestRedisBoardPublishesOnlyChangesIntegration` and `TestRedisRanksIntegration` all passed on disposable DB 15 |
+
+The checker removed its PostgreSQL cluster and Go processes; its Redis and Kafka containers were stopped and auto-removed afterward. The fifth evidence recorded 16,446,092 KiB free before its check and 16,373,900 KiB afterward; this is a shared machine, so the difference is not attributed to the check. This establishes the flag's local API-to-board-and-aggregate path once, under one topology. It does not repeat the browser portal test with real Redis/Kafka, measure load, prove deployment or establish real-player identity.
+
 ## First GitHub Actions run — 11 November 2026
 
 On [PR #7](https://github.com/anir2212/miniplay/pull/7), all **12** check runs for head `106f2bebe` completed successfully: lint, Go race and opt-in PostgreSQL/Redis integration tests, web tests/build/Chrome smoke, chart validation, and Docker builds for the eight configured service commands. [Saved check metadata](evidence/ci_2026-11-11.json) records the check names and links. The image jobs used `push: false`; this verifies assembly on GitHub's runner, not a registry release, local image contents for every variant, a kind install, or running services together. The separate local `gateway` contents smoke below remains the only container inspection.
 
 
-Results below were collected locally on 2026-10-12, 2026-10-13, 2026-10-15, 2026-10-16, 2026-10-22, 2026-10-23, 2026-10-24, 2026-11-06 and 2026-11-11. Local load profiles were run on 2026-10-22, with a repeat A/B on 2026-10-23 (below); no GPU or cloud benchmark has been run.
+The older results below were collected locally on 2026-10-12, 2026-10-13, 2026-10-15, 2026-10-16, 2026-10-22, 2026-10-23, 2026-10-24, 2026-11-06 and 2026-11-11. Local load profiles were run on 2026-10-22, with a repeat A/B on 2026-10-23 (below); no GPU or cloud benchmark has been run.
 
 | Check | Result | Command or evidence |
 |---|---:|---|
@@ -63,7 +91,7 @@ At this local-build checkpoint, the other seven variants and remote workflow had
 |---|---|
 | Portal, admin API, flag writes, audit, score rows, abuse scan | Real: gateway and admin-service binaries, Google Chrome 156 headless, PostgreSQL 18.6 on loopback, the real migration and abuse-scan binaries |
 | Session, score and leaderboard logic | Real handler code in `cmd/portal-check-backend` |
-| Redis (rate limits, boards, pub/sub) | **Stand-in.** Every rate-limit check passed, board writes were dropped, and boards were read from SQL. No Redis exists on this machine and Docker stays stopped, so the three Redis integration tests stayed skipped |
+| Redis (rate limits, boards, pub/sub) | **Stand-in in this 6 November check.** Every rate-limit check passed, board writes were dropped, and boards were read from SQL. Redis was unavailable on that date, so the three Redis integration tests stayed skipped; they passed in the separate 8 December check above |
 | Kafka, outbox publisher, stats worker, live WebSocket board | **Did not run.** Outbox rows stayed pending. The portal's daily totals came from the harness calling the SQL aggregate directly for its seeded runs |
 | `session-svc`, `score-svc`, `leaderboard-svc` binaries | **Did not run.** They need Redis at startup, so the double-points wiring in `cmd/score-svc/main.go` compiled but did not execute |
 
@@ -307,6 +335,5 @@ This is one functional run on one machine with demo users. It is not a load or l
 - The 22 October combined run covered integration, worker restart, Redis loss and dead letters once; it is not repeated under load.
 - A load run from more than one machine, and with Redis outside Docker Desktop's port forwarding. The one-host probe runs out of ephemeral ports near 200 new games a second (22 October), so it cannot show where the services themselves stop. The before-and-after CPU profiles so far are of leaderboard-svc at 80 a second only.
 - Docker Compose (not written); a chart install on kind with an autoscaler scale event; runtime inspection of the seven other image variants. One local `gateway` image passed a contents smoke on 11 November. PR #7 then passed all 12 GitHub Actions jobs, including eight build-only image variants; no image was pushed or deployed.
-- The admin portal and double-points flag with the real `score-svc` binary, Redis, Kafka, the outbox publisher and the stats worker together. The 6 November browser check used a Redis stand-in and no Kafka. The three Redis integration tests last ran in October, before this feature.
 
 The precision and recall above describe only this deterministic synthetic generator. No real-player detection claim is made, and no throughput or latency claim beyond the one-laptop measurements above.

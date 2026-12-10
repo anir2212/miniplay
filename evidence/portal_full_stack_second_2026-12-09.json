@@ -1,0 +1,236 @@
+{
+  "protocol": "docs/PORTAL_FULL_STACK_PROTOCOL.md",
+  "protocol_sha256": "b9d7044b41102a2ef1991a4912216f9dfb28e5d60cd5f35e5403ecbe8b3408ea",
+  "commit_before_run": "253b47790b328f19d16e32f600ac3dba87fe8295",
+  "date_sgt": "2026-12-09",
+  "scope": "headless Chrome portal on disposable PostgreSQL, real Redis/Kafka and Go services; synthetic players",
+  "containers": [
+    "miniplay-redis-portal-20261209",
+    "miniplay-kafka-portal-20261209"
+  ],
+  "checks": {
+    "seed": {
+      "direct_rows": 80,
+      "flagged_rows": 3,
+      "stats": [
+        {
+          "game": "reflex",
+          "accepted": 40,
+          "score_sum": 4020
+        },
+        {
+          "game": "rhythm",
+          "accepted": 40,
+          "score_sum": 2730
+        }
+      ]
+    },
+    "playwright": {
+      "exit_code": 0,
+      "passed_lines": [
+        "3 passed (45.8s)"
+      ],
+      "result_saved": true
+    },
+    "browser": {
+      "unauthenticated": {
+        "routes": {
+          "/api/admin/games": [
+            401,
+            401
+          ],
+          "/api/admin/stats": [
+            401,
+            401
+          ],
+          "/api/admin/flagged-runs": [
+            401,
+            401
+          ],
+          "/api/admin/audit": [
+            401,
+            401
+          ],
+          "/api/admin/runs/anything": [
+            401,
+            401
+          ]
+        },
+        "putWithoutToken": 401
+      },
+      "wrongTokenInBrowser": "stayed on sign-in; \"The server refused that token.\"",
+      "flagRule": {
+        "flagOff": {
+          "runId": "N5LZYoP_QoGfpWFOai0XfA",
+          "user": "browser-flag-off",
+          "game": "rhythm",
+          "score": 30,
+          "baseScore": 30,
+          "multiplier": 1,
+          "flagVersion": 1,
+          "durationMs": 10000,
+          "submittedAt": "2026-12-09T18:24:09.84071+08:00"
+        },
+        "insideBound": {
+          "runId": "EA_EX5kjzXdkDBAp_pDqDQ",
+          "user": "browser-inside-bound",
+          "game": "rhythm",
+          "score": 30,
+          "baseScore": 30,
+          "multiplier": 1,
+          "flagVersion": 1,
+          "durationMs": 10000,
+          "submittedAt": "2026-12-09T18:24:09.927624+08:00",
+          "msAfterCacheLoad": 79,
+          "msAfterToggle": 18
+        },
+        "afterBoundSignedBeforeToggle": {
+          "runId": "zAUBKYFNiV53N2-trL95ng",
+          "user": "browser-before-toggle",
+          "game": "rhythm",
+          "score": 60,
+          "baseScore": 30,
+          "multiplier": 2,
+          "flagVersion": 2,
+          "durationMs": 10000,
+          "submittedAt": "2026-12-09T18:24:14.966835+08:00"
+        },
+        "resubmissionStatus": 409,
+        "claimedDoubledScore": {
+          "status": 422,
+          "body": {
+            "error": "score mismatch"
+          }
+        }
+      },
+      "explanation": "30 x 2 = 60\n\nbrowser-before-toggle on Pulse Field, accepted 9 Dec 2026, 6:24:14 pm, run zAUBKYFNiV53N2-trL95ng.\n\nFlag version 2 was set to on by local-demo-admin at 9 Dec 2026, 6:24:09 pm.",
+      "signedWhileOnSubmittedAfterOff": {
+        "runId": "s3sPVSjJltZxT8kJIPLcVA",
+        "user": "browser-started-while-on",
+        "game": "rhythm",
+        "score": 30,
+        "baseScore": 30,
+        "multiplier": 1,
+        "flagVersion": 3,
+        "durationMs": 10000,
+        "submittedAt": "2026-12-09T18:24:24.705867+08:00"
+      },
+      "auditApiDelete": 405,
+      "auditEntries": 2,
+      "statsRow": "Pulse Field\t44\t1\t1\t44\t9 Dec 2026, 6:24:24 pm",
+      "outboxLine": "Events waiting in the outbox: 0.",
+      "aggregateRows": 2,
+      "raisedRunsShown": 3,
+      "firstRaisedRun": "synthetic-high-scorer Comet Catch\n\nRaised 9 Dec 2026, 6:23:54 pm\n\nBase score far above this game's average (z-score of 3 or more)\nScore\n195 x 1 = 195\nIsolation score\n0.697\nBase-score z-score\n4.24\nShare of maximum base score\n100%\nRun length\n10.0 s\nMean timing error\n0.0 ms\nTap rhythm variation (CV)\n0.05\nTaps\n13\nExplain run synthetica5965664ae1eef10d5e1534b",
+      "horizontalOverflowAt390px": 0,
+      "contentSecurityPolicyOrPageErrors": 0,
+      "portalPageHeldNoData": true,
+      "realGameInBrowser": {
+        "clicks": 18,
+        "status": "Finished rhythm: 360 points (180 x 2, double points)"
+      }
+    },
+    "browser_scores": [
+      {
+        "run_id": "zAUBKYFNiV53N2-trL95ng",
+        "user_id": "browser-before-toggle",
+        "game": "rhythm",
+        "score": 60,
+        "base_score": 30,
+        "multiplier": 2,
+        "flag_version": 2,
+        "published": true,
+        "processed": true
+      },
+      {
+        "run_id": "N5LZYoP_QoGfpWFOai0XfA",
+        "user_id": "browser-flag-off",
+        "game": "rhythm",
+        "score": 30,
+        "base_score": 30,
+        "multiplier": 1,
+        "flag_version": 1,
+        "published": true,
+        "processed": true
+      },
+      {
+        "run_id": "EA_EX5kjzXdkDBAp_pDqDQ",
+        "user_id": "browser-inside-bound",
+        "game": "rhythm",
+        "score": 30,
+        "base_score": 30,
+        "multiplier": 1,
+        "flag_version": 1,
+        "published": true,
+        "processed": true
+      },
+      {
+        "run_id": "-kyDNlL5bwe5CdSnR9Va5w",
+        "user_id": "browser-player",
+        "game": "rhythm",
+        "score": 360,
+        "base_score": 180,
+        "multiplier": 2,
+        "flag_version": 4,
+        "published": true,
+        "processed": true
+      },
+      {
+        "run_id": "s3sPVSjJltZxT8kJIPLcVA",
+        "user_id": "browser-started-while-on",
+        "game": "rhythm",
+        "score": 30,
+        "base_score": 30,
+        "multiplier": 1,
+        "flag_version": 3,
+        "published": true,
+        "processed": true
+      }
+    ],
+    "stats": [
+      {
+        "game": "reflex",
+        "accepted": 40,
+        "score_sum": 4020
+      },
+      {
+        "game": "rhythm",
+        "accepted": 45,
+        "score_sum": 3240
+      }
+    ],
+    "board_and_audit": {
+      "user": "browser-before-toggle",
+      "score": 60,
+      "redis_score": "60",
+      "rest_my_rank": 33,
+      "admin_audit_rows": 4
+    }
+  },
+  "events": {
+    "migrations": "",
+    "direct_seed": [],
+    "abuse_scan": {
+      "scanned": 80,
+      "flagged": 3,
+      "skippedGames": []
+    }
+  },
+  "problems": [],
+  "free_kib_before": 8083024,
+  "versions": {
+    "postgres": "postgres (PostgreSQL) 18.6 (Homebrew)",
+    "go": "go version go1.27.2 darwin/arm64",
+    "redis": "redis:7.4-alpine",
+    "kafka": "apache/kafka:3.9.1",
+    "chrome": "Google Chrome 158.0.8127.108"
+  },
+  "status": "passed",
+  "free_kib_after": 7033676,
+  "disposable_postgres_removed": true,
+  "own_containers_stopped": true,
+  "screenshots": {
+    "portal_desktop.png": "41df06b7ec4bcf5c7a40d7fadcf8b23e16cd8ffb5cfa997ff78bba50db4bf5a9",
+    "portal_phone_width.png": "946f6d33f8feea67729c978d2b624bebb6a2f6d6bfcff28f1d817b0d0472a77e"
+  }
+}

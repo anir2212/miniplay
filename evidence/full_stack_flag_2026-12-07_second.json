@@ -1,0 +1,47 @@
+{
+  "protocol": "docs/FULL_STACK_FLAG_PROTOCOL.md",
+  "commit_before_run": "99e67749e8b1b7ba1d16012e897e18f84a96ee49",
+  "date": "2026-12-07",
+  "scope": "one local Mac, synthetic demo users; fresh PostgreSQL, Redis and Kafka",
+  "containers": [
+    "miniplay-redis-full-20261207",
+    "miniplay-kafka-full-20261207"
+  ],
+  "checks": {
+    "admin_initial": {
+      "missing_token_status": 401,
+      "flag": {
+        "game": "rhythm",
+        "doublePoints": false,
+        "version": 1,
+        "updatedAt": "2026-12-07T23:57:24.586719+08:00"
+      }
+    }
+  },
+  "status": "failed",
+  "free_kib_before": 16818100,
+  "versions": {
+    "postgres": "postgres (PostgreSQL) 18.6 (Homebrew)",
+    "go": "go version go1.27.2 darwin/arm64",
+    "redis": "redis:7.4-alpine",
+    "kafka": "apache/kafka:3.9.1"
+  },
+  "migrations": "2026/12/07 23:57:24 applied 3 migrations",
+  "error": "AssertionError: off live frame: expected 30, got None",
+  "traceback": "Traceback (most recent call last):\n  File \"<project-root>/scripts/full_stack_flag_check.py\", line 178, in main\n    assert_equal(off[\"frameScore\"], off[\"score\"][\"body\"][\"score\"], \"off live frame\")\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project-root>/scripts/full_stack_flag_check.py\", line 65, in assert_equal\n    raise AssertionError(f\"{label}: expected {expected!r}, got {actual!r}\")\nAssertionError: off live frame: expected 30, got None\n",
+  "service_log_tails": {
+    "outbox-publisher": [
+      "2026/12/07 23:57:39 outbox retry: UNKNOWN_TOPIC_OR_PARTITION: This server does not host this topic-partition.",
+      "2026/12/07 23:57:50 outbox retry: UNKNOWN_TOPIC_OR_PARTITION: This server does not host this topic-partition."
+    ],
+    "stats-worker": [],
+    "gateway": [
+      "2026/12/07 23:57:27 INFO listening address=127.0.0.1:18080 tls=false"
+    ],
+    "score-svc": [
+      "2026/12/07 23:57:25 INFO listening address=127.0.0.1:18082 tls=false"
+    ]
+  },
+  "free_kib_after": 16732928,
+  "disposable_postgres_stopped": true
+}
