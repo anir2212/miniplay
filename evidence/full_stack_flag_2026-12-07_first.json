@@ -1,0 +1,125 @@
+{
+  "protocol": "docs/FULL_STACK_FLAG_PROTOCOL.md",
+  "commit_before_run": "231cc415ac86446bb9fbf7dbc5d612c8529e67c4",
+  "date": "2026-12-07",
+  "scope": "one local Mac, synthetic demo users; fresh PostgreSQL, Redis and Kafka",
+  "containers": [
+    "miniplay-redis-full-20261207",
+    "miniplay-kafka-full-20261207"
+  ],
+  "checks": {
+    "admin_initial": {
+      "missing_token_status": 401,
+      "flag": {
+        "game": "rhythm",
+        "doublePoints": false,
+        "version": 1,
+        "updatedAt": "2026-12-07T23:55:22.442134+08:00"
+      }
+    },
+    "flag_off": {
+      "user": "full-flag-off",
+      "game": "rhythm",
+      "socketHeldMs": 0,
+      "initialFrameScore": null,
+      "session": {
+        "status": 200,
+        "body": {
+          "runId": "3i8-0A-15IMMdVdKJWzQiA",
+          "seed": "3i8-0A-15IMMdVdKJWzQiA",
+          "expiresAt": 1796659045881
+        }
+      },
+      "runId": "3i8-0A-15IMMdVdKJWzQiA",
+      "expectedScore": 30,
+      "score": {
+        "status": 200,
+        "body": {
+          "runId": "3i8-0A-15IMMdVdKJWzQiA",
+          "user": "full-flag-off",
+          "game": "rhythm",
+          "score": 30,
+          "baseScore": 30,
+          "multiplier": 1,
+          "flagVersion": 1,
+          "durationMs": 10000,
+          "submittedAt": "2026-12-07T23:55:36.100334+08:00"
+        }
+      },
+      "duplicate": {
+        "status": 409,
+        "body": {
+          "error": "run already submitted"
+        }
+      },
+      "frameScore": 30,
+      "frameAfterScoreMs": 6,
+      "frameLeaders": 1
+    },
+    "flag_on": {
+      "toggle": {
+        "changed": true,
+        "flag": {
+          "game": "rhythm",
+          "doublePoints": true,
+          "version": 2,
+          "updatedAt": "2026-12-07T23:55:36.122419+08:00"
+        },
+        "flagMaxStalenessSeconds": 5
+      },
+      "play": {
+        "user": "full-flag-on",
+        "game": "rhythm",
+        "socketHeldMs": 0,
+        "initialFrameScore": null,
+        "session": {
+          "status": 200,
+          "body": {
+            "runId": "J6qWqQG6vlp_MOHC_3AVRQ",
+            "seed": "J6qWqQG6vlp_MOHC_3AVRQ",
+            "expiresAt": 1796659061358
+          }
+        },
+        "runId": "J6qWqQG6vlp_MOHC_3AVRQ",
+        "expectedScore": 30,
+        "score": {
+          "status": 200,
+          "body": {
+            "runId": "J6qWqQG6vlp_MOHC_3AVRQ",
+            "user": "full-flag-on",
+            "game": "rhythm",
+            "score": 60,
+            "baseScore": 30,
+            "multiplier": 2,
+            "flagVersion": 2,
+            "durationMs": 10000,
+            "submittedAt": "2026-12-07T23:55:51.571267+08:00"
+          }
+        },
+        "duplicate": {
+          "status": 409,
+          "body": {
+            "error": "run already submitted"
+          }
+        },
+        "frameScore": 60,
+        "frameAfterScoreMs": 4,
+        "frameLeaders": 2
+      }
+    },
+    "event_counts": "0|0"
+  },
+  "status": "failed",
+  "free_kib_before": 16818836,
+  "versions": {
+    "postgres": "postgres (PostgreSQL) 18.6 (Homebrew)",
+    "go": "go version go1.27.2 darwin/arm64",
+    "redis": "redis:7.4-alpine",
+    "kafka": "apache/kafka:3.9.1"
+  },
+  "migrations": "2026/12/07 23:55:22 applied 3 migrations",
+  "error": "AssertionError: published and processed counts: expected '2|2', got '0|0'",
+  "traceback": "Traceback (most recent call last):\n  File \"<project-root>/scripts/full_stack_flag_check.py\", line 200, in main\n    assert_equal(counts, \"2|2\", \"published and processed counts\")\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project-root>/scripts/full_stack_flag_check.py\", line 65, in assert_equal\n    raise AssertionError(f\"{label}: expected {expected!r}, got {actual!r}\")\nAssertionError: published and processed counts: expected '2|2', got '0|0'\n",
+  "free_kib_after": 16854880,
+  "disposable_postgres_stopped": true
+}

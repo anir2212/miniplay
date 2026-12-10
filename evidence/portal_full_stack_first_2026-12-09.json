@@ -1,0 +1,26 @@
+{
+  "protocol": "docs/PORTAL_FULL_STACK_PROTOCOL.md",
+  "protocol_sha256": "b9d7044b41102a2ef1991a4912216f9dfb28e5d60cd5f35e5403ecbe8b3408ea",
+  "commit_before_run": "253b47790b328f19d16e32f600ac3dba87fe8295",
+  "date_sgt": "2026-12-09",
+  "scope": "headless Chrome portal on disposable PostgreSQL, real Redis/Kafka and Go services; synthetic players",
+  "containers": [
+    "miniplay-redis-portal-20261209",
+    "miniplay-kafka-portal-20261209"
+  ],
+  "checks": {},
+  "events": {},
+  "problems": [
+    "port 55436 is occupied",
+    "port 16379 is occupied",
+    "port 19092 is occupied",
+    "port 18080 is occupied",
+    "port 18081 is occupied",
+    "port 18082 is occupied",
+    "port 18083 is occupied",
+    "port 18084 is occupied",
+    "cached image missing: redis:7.4-alpine",
+    "cached image missing: apache/kafka:3.9.1"
+  ],
+  "status": "invalid"
+}
