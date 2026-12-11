@@ -1,0 +1,97 @@
+{
+  "date_sgt": "2026-12-10",
+  "source_commit_before_build": "aec3aab3fce3ddb08e67f743d88c7cbf44773048",
+  "docker_server_version": "29.5.3",
+  "method": "scripts/image_contents_check.sh SERVICE TAG, which generalizes the 11 November 2026 gateway build/smoke (evidence/image_build_2026-11-11.json) to the other seven service build-arg values. Each variant was built with docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=<service> -t <tag> . and then checked with an ephemeral non-root container (docker run --rm --entrypoint /bin/sh, uid 10001) for /app/app, web/dist/index.html and migration 003_admin_flags.sql, since deploy/Dockerfile's final stage copies the same binary, web bundle and migrations into every variant regardless of SERVICE.",
+  "free_disk_rounded_gib_before_block": 17,
+  "free_disk_rounded_gib_after_block": 11,
+  "disk_note": "Rounded df -h / readings taken before each build; other work may share the machine. The 8 GiB hard floor was never approached (lowest observed free during the block was 11 GiB) so no build was skipped for disk reasons.",
+  "cpu_lock_held_for_build_block": true,
+  "variants": [
+    {
+      "service": "admin-svc",
+      "tag": "miniplay/admin-svc:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=admin-svc -t miniplay/admin-svc:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:0cd578be47a540ba61058aa125efcf2142efb85e804404484e31bb65239d871e",
+      "size_bytes": 8403517,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/admin-svc:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    },
+    {
+      "service": "leaderboard-svc",
+      "tag": "miniplay/leaderboard-svc:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=leaderboard-svc -t miniplay/leaderboard-svc:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:2582d1f98ffe05514cc2de32dc6eb23f6480ba2dd9bb35cb954daf144bb597ca",
+      "size_bytes": 9047413,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/leaderboard-svc:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    },
+    {
+      "service": "migrate",
+      "tag": "miniplay/migrate:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=migrate -t miniplay/migrate:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:3746fb9b51b94a02d54d80daef8d73a37b28d8a96190a1f866c2415e7ef1982c",
+      "size_bytes": 7932976,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/migrate:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    },
+    {
+      "service": "outbox-publisher",
+      "tag": "miniplay/outbox-publisher:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=outbox-publisher -t miniplay/outbox-publisher:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:0ea6521688c2a4543b68ed0ffba527226163d7a158879c8916d851c3e1b11d03",
+      "size_bytes": 9357323,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/outbox-publisher:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    },
+    {
+      "service": "score-svc",
+      "tag": "miniplay/score-svc:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=score-svc -t miniplay/score-svc:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:74779782aea1d7a1e06621e1087c07792be819c9e5f4aab91ff45e494f5c182c",
+      "size_bytes": 8937087,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/score-svc:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    },
+    {
+      "service": "session-svc",
+      "tag": "miniplay/session-svc:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=session-svc -t miniplay/session-svc:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:1d7c2e6a911e3f07c79cfc4873645d3e25266b76499f15851a7b70f244e616ab",
+      "size_bytes": 8089474,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/session-svc:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    },
+    {
+      "service": "stats-worker",
+      "tag": "miniplay/stats-worker:dev",
+      "build_command": "docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=stats-worker -t miniplay/stats-worker:dev .",
+      "build_result": "passed",
+      "image_id": "sha256:16aaba97a0ec114388e40717f869d43dde02f1693003522fdbaa21113c6ab8ab",
+      "size_bytes": 9885310,
+      "architecture": "arm64",
+      "smoke_command": "docker run --rm --entrypoint /bin/sh miniplay/stats-worker:dev -c 'test -x /app/app && test -f /app/web/dist/index.html && test -f /app/db/migrations/003_admin_flags.sql && id -u'",
+      "smoke_result": "passed; uid 10001"
+    }
+  ],
+  "variants_passed": 7,
+  "variants_attempted": 7,
+  "images_removed_after_evidence_saved": true,
+  "running_miniplay_containers_after_block": 0,
+  "remaining_miniplay_images_after_block": [
+    "miniplay/gateway:dev (pre-existing from 11 November 2026, untouched by this block)"
+  ],
+  "scope": "Seven additional local image builds and contents smokes (session-svc, score-svc, leaderboard-svc, admin-svc, outbox-publisher, stats-worker, migrate), each built and removed in turn after its evidence was captured. Combined with the 11 November gateway smoke, all eight Dockerfile/CI-matrix service variants now have a local contents smoke on record. No image was pushed, no kind cluster was created, no Helm chart was installed, no autoscaler event occurred, and no GitHub Actions run was executed by this block."
+}
