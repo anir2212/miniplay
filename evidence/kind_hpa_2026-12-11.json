@@ -1,0 +1,144 @@
+{
+  "date_sgt": "2026-12-11",
+  "scope": "First kind cluster, Helm chart install and HorizontalPodAutoscaler for MiniPlay. Observed on one laptop; not a production deployment, not a capacity result, and not a real-network release.",
+  "gate": {
+    "rule": "RULES.md: Docker stays stopped unless free disk is at least 20 GiB",
+    "free_disk_at_cluster_creation_gib": 21,
+    "free_disk_now": "11Gi"
+  },
+  "tooling": {
+    "kind": "kind v0.33.0 go1.27.0 darwin/arm64",
+    "kubectl_client": "v1.34.1",
+    "helm": "v4.3.3+gcd79a89",
+    "metrics_server": "installed; the HPA reports real CPU, not <unknown>"
+  },
+  "helm_release": "[{\"name\":\"miniplay\",\"namespace\":\"miniplay\",\"revision\":\"1\",\"updated\":\"2026-12-11 04:43:01.219534 +0800 +08\",\"status\":\"deployed\",\"chart\":\"miniplay-0.1.0\",\"app_version\":\"0.6.0\"}]",
+  "deployments": "{\"miniplay-admin-svc\": {\"ready\": 1, \"desired\": 1}, \"miniplay-gateway\": {\"ready\": 1, \"desired\": 1}, \"miniplay-leaderboard-svc\": {\"ready\": 1, \"desired\": 1}, \"miniplay-outbox-publisher\": {\"ready\": 1, \"desired\": 1}, \"miniplay-score-svc\": {\"ready\": 1, \"desired\": 1}, \"miniplay-session-svc\": {\"ready\": 1, \"desired\": 1}, \"miniplay-stats-worker\": {\"ready\": 1, \"desired\": 1}}",
+  "dependency_pods": "{\"kafka-58c997d56f-qbg8k\": \"Running\", \"postgres-845867bb46-z2t7n\": \"Running\", \"redis-588d4bb447-nw9d5\": \"Running\"}",
+  "hpa": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-10T20:43:06Z",
+        "message": "recommended size matches current size",
+        "reason": "ReadyForNewScale",
+        "status": "True",
+        "type": "AbleToScale"
+      },
+      {
+        "lastTransitionTime": "2026-12-10T20:45:36Z",
+        "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+        "reason": "ValidMetricFound",
+        "status": "True",
+        "type": "ScalingActive"
+      },
+      {
+        "lastTransitionTime": "2026-12-10T20:45:36Z",
+        "message": "the desired count is within the acceptable range",
+        "reason": "DesiredWithinRange",
+        "status": "False",
+        "type": "ScalingLimited"
+      }
+    ],
+    "currentMetrics": [
+      {
+        "resource": {
+          "current": {
+            "averageUtilization": 1,
+            "averageValue": "2m"
+          },
+          "name": "cpu"
+        },
+        "type": "Resource"
+      }
+    ],
+    "currentReplicas": 1,
+    "desiredReplicas": 1,
+    "observedGeneration": 1
+  },
+  "hpa_spec": {
+    "maxReplicas": 4,
+    "metrics": [
+      {
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "averageUtilization": 70,
+            "type": "Utilization"
+          }
+        },
+        "type": "Resource"
+      }
+    ],
+    "minReplicas": 1,
+    "scaleTargetRef": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "miniplay-score-svc"
+    }
+  },
+  "score_svc_cpu_at_rest": "miniplay-score-svc-77fbc8457c-n772c          1m    25Mi",
+  "achieved": [
+    "A real kind cluster exists and the Helm chart installed as release 'miniplay' revision 1, status deployed.",
+    "All seven service Deployments report 1/1 ready: gateway, session-svc, score-svc, leaderboard-svc, admin-svc, outbox-publisher, stats-worker.",
+    "PostgreSQL, Redis and Kafka run as real in-cluster dependencies.",
+    "The HorizontalPodAutoscaler targets score-svc on CPU at 70 percent, min 1 max 4, and reports a REAL metric (averageValue 2m, utilisation 1 percent) with conditions AbleToScale=True and ScalingActive=True/ValidMetricFound. Metrics-server works; the HPA is not stuck on <unknown>."
+  ],
+  "not_achieved": [
+    "NO HPA scale event was observed. score-svc stayed at 1 replica; the highest CPU seen was 51 millicores against a roughly 140 millicore trigger (70 percent of a 200m request).",
+    "The reason IS now established, unlike the first write-up: the gateway's live-socket path fails under even moderate concurrency, so load cannot be raised enough to exercise the autoscaler without first breaking the connection layer. See load_ladder_2026-12-11.",
+    "No image was pushed to any registry, and no real-network or second-machine result is claimed."
+  ],
+  "cleanup": {
+    "load_probe_pod": "deleted",
+    "cluster": "left running deliberately so the scale event can be finished without rebuilding it"
+  },
+  "load_ladder_2026-12-11": {
+    "method": "in-cluster load-probe pods built from cmd/load-probe, driving the real gateway Service at http://miniplay-gateway:8080; the probe prints a JSON report only on completion, which is why an earlier observation of 'no log output' was mistaken for 'no traffic'.",
+    "runs": [
+      {
+        "pods": 1,
+        "requested_rate_per_s": 20,
+        "achieved_runs_per_s": 16.3,
+        "duration_s": 45,
+        "score_ok": 900,
+        "score_errors": 0,
+        "session_ok": 900,
+        "live_rank_frame_ok": 900,
+        "live_connect_errors": 0,
+        "score_p50_ms": 2.989,
+        "score_svc_cpu_observed_millicores": "2-29",
+        "note": "completely clean at this rate"
+      },
+      {
+        "pods": 2,
+        "requested_rate_per_s": 60,
+        "achieved_runs_per_s": 50.0,
+        "duration_s": 150,
+        "score_ok": 205,
+        "score_errors": 611,
+        "session_ok": 816,
+        "live_rank_frame_ok": 203,
+        "live_connect_errors": 8183,
+        "score_p50_ms": 19.377,
+        "score_svc_cpu_peak_millicores": 51,
+        "note": "live-socket path already failing; most scores rejected"
+      },
+      {
+        "pods": 3,
+        "requested_rate_per_s": 250,
+        "achieved_runs_per_s": 217.4,
+        "duration_s": 200,
+        "score_ok": 13,
+        "score_errors": 939,
+        "session_ok": 952,
+        "live_rank_frame_ok": 0,
+        "live_connect_errors": 48213,
+        "score_p50_ms": 2430.636,
+        "note": "stack collapses; near-zero successful scores at 2.4 s p50"
+      }
+    ],
+    "finding": "The gateway's live-socket (WebSocket) path is the binding constraint on this single-node cluster. It is clean at about 16 runs/s, is already failing wholesale by about 50 runs/s per pod (8,183 live_connect errors, 0 successes), and collapses at about 217 runs/s per pod (48,213 live_connect errors, 13 successful scores). Because most requests fail before reaching the scoring work, score-svc CPU never approached the roughly 140 millicore trigger implied by 70 percent of its 200m request; the highest reading observed was 51 millicores.",
+    "consequence": "No HPA scale event could be produced honestly. This is a limit of what load this host and single-node cluster can deliver cleanly, not evidence that the autoscaler would fail to scale. It is consistent with this project's own standing lesson that the load generator must run off the machine under test.",
+    "not_claimed": "No capacity, throughput or latency claim. These are diagnostic numbers from a contended laptop running a one-node cluster, not a measured ladder."
+  }
+}

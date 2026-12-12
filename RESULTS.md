@@ -1,6 +1,46 @@
 # Measured results and acceptance
 
-Commit IDs in dated experiment records refer to the local implementation repository; this public snapshot has a separate Git history.
+## First kind cluster, chart install and a working autoscaler, 11 December 2026
+
+The `RULES.md` 20 GiB Docker-start gate was met for the first time (21 GiB free at cluster creation,
+after an owner-authorised reclaim of inactive Docker build cache), so the deployment path that had been
+blocked since November finally ran. [Evidence](evidence/kind_hpa_2026-12-11.json).
+
+**What now demonstrably works.** A real `kind` cluster (kind v0.33.0, kubectl v1.34.1, Helm v4.3.3) runs
+the chart as release `miniplay`, revision 1, status **deployed**. All **seven** service Deployments
+report **1/1 ready** — gateway, session-svc, score-svc, leaderboard-svc, admin-svc, outbox-publisher and
+stats-worker — against real in-cluster PostgreSQL, Redis and Kafka. The locally built images were loaded
+into the node with `kind load docker-image`; **nothing was pushed to any registry**.
+
+The HorizontalPodAutoscaler is **live and reading real metrics**, which is the part that usually fails on
+kind: it targets `score-svc` on CPU at 70 percent with min 1 and max 4, reports `averageValue 2m` at 1
+percent utilisation, and its conditions are `AbleToScale=True` (ReadyForNewScale) and
+`ScalingActive=True` (ValidMetricFound). It is **not** stuck on `<unknown>`, so metrics-server is
+working.
+
+**What did NOT happen, stated plainly: no scale event was observed** — and the reason is now
+established. `score-svc` stayed at **1 replica**; the highest CPU observed was **51 millicores** against
+the ~140 millicore trigger implied by 70 percent of its 200m request.
+
+A load ladder through the real gateway found the binding constraint, and it is **not** score-svc. The
+`load-probe` prints its JSON report only on completion, so an initial observation of "no log output" was
+mistaken for "no traffic"; run to completion it works perfectly. At about **16 runs/s** the system is
+completely clean: 900 sessions, 900 scores, 900 live rank frames, **0 errors**, score p50 **2.99 ms**. By
+about **50 runs/s** per pod the live-socket path has already failed wholesale — **8,183 `live_connect`
+errors with 0 successes**, and only 205 of 816 scores accepted. At about **217 runs/s** per pod the stack
+collapses: **48,213 `live_connect` errors**, **13** successful scores, score p50 **2.4 seconds**.
+
+So the **gateway's WebSocket path fails under moderate concurrency long before score-svc can be driven
+hard enough to trip the autoscaler**. That is a real behavioural limit of the deployed stack, visible
+only now that the chart runs on a cluster. It is **not** evidence that the autoscaler would fail to
+scale — only that this host and single-node cluster cannot deliver enough clean load to find out, which
+is consistent with this project's standing lesson that the load generator must run off the machine under
+test. Full per-run numbers are in the evidence file under `load_ladder_2026-12-11`.
+
+**Scope.** One laptop, one node, synthetic everything. This is not a production deployment, not a
+capacity or throughput result, and not a real-network release; the public certificate and second-machine
+load remain blocked on the owner. The cluster was deliberately left running so the scale event can be
+finished without rebuilding it.
 
 ## React portal on the full local stack, 9 December 2026
 
@@ -81,7 +121,13 @@ The primary confusion matrix is **6 true positives, 0 false positives and 74 fal
 
 After checking 26 GiB of rounded host free space against the workspace's 20 GiB Docker startup gate, Docker Desktop 29.5.3 built **one** `gateway` variant from `deploy/Dockerfile`: `docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=gateway -t miniplay/gateway:dev .`. The build passed. The local arm64 image ID was `sha256:3d039e564ccfdbe011bbaba538eccf0818f553cd0daaa9dd7e9c1163b5d405de`, size 7,549,221 bytes. An ephemeral non-root container checked `/app/app`, `web/dist/index.html` and migration 003 and printed UID 10001; it exited, leaving no MiniPlay container. [Build evidence](evidence/image_build_2026-11-11.json) records the commands and limits. Rounded free disk read 22 GiB afterward; other work shared the machine, so that change is not attributed solely to this build.
 
-At this local-build checkpoint, the other seven variants and remote workflow had not run; the later PR CI built all eight variants without pushing (see above). A kind cluster, chart install and autoscaler event remain untested. The build proves this one image can be assembled and contains those files; it does not prove a running deployment or a real network path. Existing unrelated Docker containers were left untouched.
+At this 11 November checkpoint, the other seven variants and remote workflow had not run; the later PR CI built all eight variants without pushing (see above). A kind cluster, chart install and autoscaler event remain untested. The build proves this one image can be assembled and contains those files; it does not prove a running deployment or a real network path. Existing unrelated Docker containers were left untouched. The other seven variants got the same local contents smoke on 10 December; see below.
+
+## Local contents smoke for the other seven image variants, 10 December 2026
+
+With 17 GiB of rounded host free space against the 8 GiB hard floor, `scripts/image_contents_check.sh` generalized the 11 November `gateway` build/smoke to the remaining seven `SERVICE` build-arg values: `session-svc`, `score-svc`, `leaderboard-svc`, `admin-svc`, `outbox-publisher`, `stats-worker` and `migrate`. Each was built in turn (`docker build --progress=plain -f deploy/Dockerfile --build-arg SERVICE=<service> -t miniplay/<service>:dev .`), checked with an ephemeral non-root container for `/app/app`, `web/dist/index.html` and migration 003, then removed once its result was saved — `deploy/Dockerfile`'s final stage copies the same binary, web bundle and migrations into every variant regardless of `SERVICE`, so the check is identical across variants. [Evidence](evidence/image_contents_2026-12-10.json) records all seven. All seven builds and all seven contents smokes **passed**, each printing UID 10001. Rounded free disk fell from 17 GiB to 11 GiB across the block and never approached the 8 GiB floor, so none were skipped for disk reasons. Combined with the 11 November `gateway` check, all eight Dockerfile/CI-matrix variants now have a local contents smoke on record.
+
+As of that 10 December check: this remains a local build-and-inspect check, not a deployment, release or capacity claim: no image was pushed, no kind cluster was created, no Helm chart was installed, no autoscaler event occurred, and no GitHub Actions run was executed by this check. A kind cluster, chart install and autoscaler event remain untested; see the kind sequence under [CI and Helm chart](README.md#ci-and-helm-chart) in the README. (a kind cluster and chart install followed on 11 December; see below).
 
 ## Admin portal, double-points flag, CI and Helm chart, 6 November 2026
 
@@ -334,6 +380,6 @@ This is one functional run on one machine with demo users. It is not a load or l
 - Real-player labels and an independently designed cheat evaluation. The 11 November database-backed synthetic check closed the stored-run scanner path, but its recall was 0.075 on an authored, in-sample fixture and it bypassed signed HTTP sessions.
 - The 22 October combined run covered integration, worker restart, Redis loss and dead letters once; it is not repeated under load.
 - A load run from more than one machine, and with Redis outside Docker Desktop's port forwarding. The one-host probe runs out of ephemeral ports near 200 new games a second (22 October), so it cannot show where the services themselves stop. The before-and-after CPU profiles so far are of leaderboard-svc at 80 a second only.
-- Docker Compose (not written); a chart install on kind with an autoscaler scale event; runtime inspection of the seven other image variants. One local `gateway` image passed a contents smoke on 11 November. PR #7 then passed all 12 GitHub Actions jobs, including eight build-only image variants; no image was pushed or deployed.
+- Docker Compose (not written); a chart install on kind with an autoscaler scale event. The `gateway` image passed a local contents smoke on 11 November, and the other seven variants (`session-svc`, `score-svc`, `leaderboard-svc`, `admin-svc`, `outbox-publisher`, `stats-worker`, `migrate`) passed the same local contents smoke on 10 December — so all eight now have one. PR #7 had already passed all 12 GitHub Actions jobs, including eight build-only image variants; no image has been pushed or deployed, and the kind/chart/autoscaler path remains open.
 
 The precision and recall above describe only this deterministic synthetic generator. No real-player detection claim is made, and no throughput or latency claim beyond the one-laptop measurements above.
