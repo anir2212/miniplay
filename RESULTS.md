@@ -6,41 +6,39 @@ The `RULES.md` 20 GiB Docker-start gate was met for the first time (21 GiB free 
 after an owner-authorised reclaim of inactive Docker build cache), so the deployment path that had been
 blocked since November finally ran. [Evidence](evidence/kind_hpa_2026-12-11.json).
 
-**What now demonstrably works.** A real `kind` cluster (kind v0.33.0, kubectl v1.34.1, Helm v4.3.3) runs
+**What the run demonstrated.** A real `kind` cluster (kind v0.33.0, kubectl v1.34.1, Helm v4.3.3) ran
 the chart as release `miniplay`, revision 1, status **deployed**. All **seven** service Deployments
-report **1/1 ready** — gateway, session-svc, score-svc, leaderboard-svc, admin-svc, outbox-publisher and
+reported **1/1 ready** — gateway, session-svc, score-svc, leaderboard-svc, admin-svc, outbox-publisher and
 stats-worker — against real in-cluster PostgreSQL, Redis and Kafka. The locally built images were loaded
 into the node with `kind load docker-image`; **nothing was pushed to any registry**.
 
-The HorizontalPodAutoscaler is **live and reading real metrics**, which is the part that usually fails on
-kind: it targets `score-svc` on CPU at 70 percent with min 1 and max 4, reports `averageValue 2m` at 1
+The HorizontalPodAutoscaler was **live and reading real metrics**, which is the part that usually fails on
+kind: it targeted `score-svc` on CPU at 70 percent with min 1 and max 4, reported `averageValue 2m` at 1
 percent utilisation, and its conditions are `AbleToScale=True` (ReadyForNewScale) and
-`ScalingActive=True` (ValidMetricFound). It is **not** stuck on `<unknown>`, so metrics-server is
+`ScalingActive=True` (ValidMetricFound). It was **not** stuck on `<unknown>`, so metrics-server was
 working.
 
-**What did NOT happen, stated plainly: no scale event was observed** — and the reason is now
-established. `score-svc` stayed at **1 replica**; the highest CPU observed was **51 millicores** against
+**What did NOT happen, stated plainly: no scale event was observed** — the immediate load limit was measured. `score-svc` stayed at **1 replica**; the highest CPU observed was **51 millicores** against
 the ~140 millicore trigger implied by 70 percent of its 200m request.
 
 A load ladder through the real gateway found the binding constraint, and it is **not** score-svc. The
 `load-probe` prints its JSON report only on completion, so an initial observation of "no log output" was
-mistaken for "no traffic"; run to completion it works perfectly. At about **16 runs/s** the system is
+mistaken for "no traffic"; completed runs emitted the reports below. At about **16 runs/s** the system is
 completely clean: 900 sessions, 900 scores, 900 live rank frames, **0 errors**, score p50 **2.99 ms**. By
-about **50 runs/s** per pod the live-socket path has already failed wholesale — **8,183 `live_connect`
-errors with 0 successes**, and only 205 of 816 scores accepted. At about **217 runs/s** per pod the stack
+about **50 runs/s** total across two probe pods the live-socket path has already degraded sharply — **8,183 `live_connect`
+errors**, while about 817 of roughly 9,000 scheduled runs opened a socket; only 205 of 816 sessions led to an accepted score. At about **217 runs/s** total across three probe pods the stack
 collapses: **48,213 `live_connect` errors**, **13** successful scores, score p50 **2.4 seconds**.
 
-So the **gateway's WebSocket path fails under moderate concurrency long before score-svc can be driven
+So the **gateway's WebSocket path degraded under moderate concurrency long before score-svc can be driven
 hard enough to trip the autoscaler**. That is a real behavioural limit of the deployed stack, visible
-only now that the chart runs on a cluster. It is **not** evidence that the autoscaler would fail to
+in the 11 December cluster run. It is **not** evidence that the autoscaler would fail to
 scale — only that this host and single-node cluster cannot deliver enough clean load to find out, which
 is consistent with this project's standing lesson that the load generator must run off the machine under
 test. Full per-run numbers are in the evidence file under `load_ladder_2026-12-11`.
 
 **Scope.** One laptop, one node, synthetic everything. This is not a production deployment, not a
 capacity or throughput result, and not a real-network release; the public certificate and second-machine
-load remain blocked on the owner. The cluster was deliberately left running so the scale event can be
-finished without rebuilding it.
+load remain blocked on the owner. The cluster was left running at the 11 December checkpoint; it is not running at this 16 December documentation review.
 
 ## React portal on the full local stack, 9 December 2026
 
