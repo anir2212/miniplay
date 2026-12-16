@@ -37,10 +37,11 @@ type recorder struct {
 	latency map[string][]float64
 	status  map[string]map[int]int
 	errors  map[string]int
+	details map[string]map[string]int
 }
 
 func newRecorder() *recorder {
-	return &recorder{latency: map[string][]float64{}, status: map[string]map[int]int{}, errors: map[string]int{}}
+	return &recorder{latency: map[string][]float64{}, status: map[string]map[int]int{}, errors: map[string]int{}, details: map[string]map[string]int{}}
 }
 
 func (r *recorder) add(name string, elapsed time.Duration, status int) {
@@ -56,20 +57,35 @@ func (r *recorder) add(name string, elapsed time.Duration, status int) {
 	r.status[name][status]++
 }
 
-func (r *recorder) fail(name string) {
+func (r *recorder) fail(name string, err error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.errors[name]++
+	if err == nil {
+		return
+	}
+	if r.details[name] == nil {
+		r.details[name] = map[string]int{}
+	}
+	detail := err.Error()
+	if len(detail) > 300 {
+		detail = detail[:300]
+	}
+	if _, seen := r.details[name][detail]; !seen && len(r.details[name]) >= 8 {
+		detail = "other errors (sample limit reached)"
+	}
+	r.details[name][detail]++
 }
 
 type summary struct {
-	Count  int         `json:"count"`
-	P50MS  float64     `json:"p50Ms"`
-	P95MS  float64     `json:"p95Ms"`
-	P99MS  float64     `json:"p99Ms"`
-	MaxMS  float64     `json:"maxMs"`
-	Status map[int]int `json:"status,omitempty"`
-	Errors int         `json:"errors"`
+	Count        int            `json:"count"`
+	P50MS        float64        `json:"p50Ms"`
+	P95MS        float64        `json:"p95Ms"`
+	P99MS        float64        `json:"p99Ms"`
+	MaxMS        float64        `json:"maxMs"`
+	Status       map[int]int    `json:"status,omitempty"`
+	Errors       int            `json:"errors"`
+	ErrorDetails map[string]int `json:"errorDetails,omitempty"`
 }
 
 func percentile(sorted []float64, p float64) float64 {
@@ -94,7 +110,7 @@ func (r *recorder) summaries() map[string]summary {
 	for name := range names {
 		values := append([]float64(nil), r.latency[name]...)
 		sort.Float64s(values)
-		s := summary{Count: len(values), Status: r.status[name], Errors: r.errors[name]}
+		s := summary{Count: len(values), Status: r.status[name], Errors: r.errors[name], ErrorDetails: r.details[name]}
 		if len(values) > 0 {
 			s.P50MS, s.P95MS, s.P99MS = percentile(values, .5), percentile(values, .95), percentile(values, .99)
 			s.MaxMS = values[len(values)-1]
@@ -122,7 +138,7 @@ func (p probe) post(name, path, ip string, value any) (int, []byte, error) {
 	started := time.Now()
 	response, err := p.client.Do(request)
 	if err != nil {
-		p.rec.fail(name)
+		p.rec.fail(name, err)
 		return 0, nil, err
 	}
 	defer response.Body.Close()
@@ -141,10 +157,20 @@ func (p probe) watch(ctx context.Context, user string) (*websocket.Conn, error) 
 		query.Set("user", user)
 	}
 	u.RawQuery = query.Encode()
-	conn, _, err := websocket.Dial(ctx, u.String(), &websocket.DialOptions{HTTPHeader: http.Header{"Origin": {origin}}})
-	if err == nil {
-		conn.SetReadLimit(1 << 20)
+	conn, response, err := websocket.Dial(ctx, u.String(), &websocket.DialOptions{HTTPHeader: http.Header{"Origin": {origin}}})
+	if err != nil {
+		status := 0
+		if response != nil {
+			status = response.StatusCode
+		}
+		// The per-run user is in the URL. Keep the diagnostic, not that identifier.
+		detail := strings.ReplaceAll(err.Error(), u.String(), "<websocket-url>")
+		if user != "" {
+			detail = strings.ReplaceAll(detail, user, "<synthetic-user>")
+		}
+		return nil, fmt.Errorf("websocket HTTP %d: %s", status, detail)
 	}
+	conn.SetReadLimit(1 << 20)
 	return conn, err
 }
 
@@ -156,7 +182,7 @@ func (p probe) play(index int, prefix string, hits int, frameTimeout time.Durati
 	defer cancel()
 	conn, err := p.watch(ctx, user)
 	if err != nil {
-		p.rec.fail("live_connect")
+		p.rec.fail("live_connect", err)
 		return
 	}
 	defer conn.CloseNow()
@@ -186,13 +212,13 @@ func (p probe) play(index int, prefix string, hits int, frameTimeout time.Durati
 		return
 	}
 	var started token.Start
-	if json.Unmarshal(raw, &started) != nil {
-		p.rec.fail("session_decode")
+	if err := json.Unmarshal(raw, &started); err != nil {
+		p.rec.fail("session_decode", err)
 		return
 	}
 	targets, err := game.Targets(game.Rhythm, started.Seed)
 	if err != nil || hits > len(targets) {
-		p.rec.fail("plan")
+		p.rec.fail("plan", fmt.Errorf("targets failed or hits %d exceeded %d targets: %v", hits, len(targets), err))
 		return
 	}
 	taps := make([]game.Tap, 0, hits)
@@ -211,21 +237,21 @@ func (p probe) play(index int, prefix string, hits int, frameTimeout time.Durati
 	case at := <-ranked:
 		p.rec.add("live_rank_frame", at.Sub(submitted), 0)
 	case <-time.After(frameTimeout):
-		p.rec.fail("live_rank_frame")
+		p.rec.fail("live_rank_frame", fmt.Errorf("no rank frame within %s", frameTimeout))
 	}
 }
 
 func (p probe) idleWatcher(ctx context.Context, frames *int64, mu *sync.Mutex) {
 	conn, err := p.watch(ctx, "")
 	if err != nil {
-		p.rec.fail("watcher_connect")
+		p.rec.fail("watcher_connect", err)
 		return
 	}
 	defer conn.CloseNow()
 	for {
 		if _, _, err := conn.Read(ctx); err != nil {
 			if ctx.Err() == nil {
-				p.rec.fail("watcher_dropped")
+				p.rec.fail("watcher_dropped", err)
 			}
 			return
 		}
@@ -296,7 +322,7 @@ func main() {
 						started := time.Now()
 						response, err := p.client.Do(request)
 						if err != nil {
-							p.rec.fail("leaderboard")
+							p.rec.fail("leaderboard", err)
 							return
 						}
 						_, _ = io.Copy(io.Discard, response.Body)
