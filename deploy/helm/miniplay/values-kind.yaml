@@ -1,4 +1,4 @@
-# Settings for a local kind cluster. Never run yet: no kind cluster has been used.
+# Settings used for the first local kind install on 11 December 2026.
 # This file names a Secret and holds no secret values; create the Secret yourself.
 existingSecret: miniplay-local
 image:
