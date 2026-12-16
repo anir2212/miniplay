@@ -1,5 +1,9 @@
 # Measured results and acceptance
 
+## Load-probe diagnostics added, 16 December 2026
+
+`cmd/load-probe` now includes a bounded `errorDetails` count alongside each existing error total in its JSON report. WebSocket dial failures include the handshake HTTP status (or 0 if no response arrived) and the dialer error; synthetic user IDs are removed from that diagnostic. The recorder keeps at most eight distinct details per metric and groups additional ones under an overflow label. A 503 handshake test and a recorder-bound test were added. **No new load ladder or kind run was performed, so the cause of the 11 December failures remains unknown.** The old saved evidence has counts only.
+
 ## First kind cluster, chart install and a working autoscaler, 11 December 2026
 
 The `RULES.md` 20 GiB Docker-start gate was met for the first time (21 GiB free at cluster creation,
@@ -68,7 +72,7 @@ The checker removed its PostgreSQL cluster and Go processes; its Redis and Kafka
 
 ## First GitHub Actions run — 11 November 2026
 
-On [PR #7](https://github.com/anir2212/miniplay/pull/7), all **12** check runs for head `106f2bebe` completed successfully: lint, Go race and opt-in PostgreSQL/Redis integration tests, web tests/build/Chrome smoke, chart validation, and Docker builds for the eight configured service commands. [Saved check metadata](evidence/ci_2026-11-11.json) records the check names and links. The image jobs used `push: false`; this verifies assembly on GitHub's runner, not a registry release, local image contents for every variant, a kind install, or running services together. The separate local `gateway` contents smoke below remains the only container inspection.
+On [PR #7](https://github.com/anir2212/miniplay/pull/7), all **12** check runs for head `106f2bebe` completed successfully: lint, Go race and opt-in PostgreSQL/Redis integration tests, web tests/build/Chrome smoke, chart validation, and Docker builds for the eight configured service commands. [Saved check metadata](evidence/ci_2026-11-11.json) records the check names and links. The image jobs used `push: false`; this verified assembly on GitHub's runner, not a registry release or a kind install. At that 11 November checkpoint the separate local `gateway` contents smoke below was the only local container inspection; seven more followed on 10 December, then the kind install on 11 December.
 
 
 The older results below were collected locally on 2026-10-12, 2026-10-13, 2026-10-15, 2026-10-16, 2026-10-22, 2026-10-23, 2026-10-24, 2026-11-06 and 2026-11-11. Local load profiles were run on 2026-10-22, with a repeat A/B on 2026-10-23 (below); no GPU or cloud benchmark has been run.
@@ -378,6 +382,6 @@ This is one functional run on one machine with demo users. It is not a load or l
 - Real-player labels and an independently designed cheat evaluation. The 11 November database-backed synthetic check closed the stored-run scanner path, but its recall was 0.075 on an authored, in-sample fixture and it bypassed signed HTTP sessions.
 - The 22 October combined run covered integration, worker restart, Redis loss and dead letters once; it is not repeated under load.
 - A load run from more than one machine, and with Redis outside Docker Desktop's port forwarding. The one-host probe runs out of ephemeral ports near 200 new games a second (22 October), so it cannot show where the services themselves stop. The before-and-after CPU profiles so far are of leaderboard-svc at 80 a second only.
-- Docker Compose (not written); a chart install on kind with an autoscaler scale event. The `gateway` image passed a local contents smoke on 11 November, and the other seven variants (`session-svc`, `score-svc`, `leaderboard-svc`, `admin-svc`, `outbox-publisher`, `stats-worker`, `migrate`) passed the same local contents smoke on 10 December — so all eight now have one. PR #7 had already passed all 12 GitHub Actions jobs, including eight build-only image variants; no image has been pushed or deployed, and the kind/chart/autoscaler path remains open.
+- Docker Compose (not written); a clean HPA scale event on kind. The `gateway` image passed a local contents smoke on 11 November, and the other seven variants (`session-svc`, `score-svc`, `leaderboard-svc`, `admin-svc`, `outbox-publisher`, `stats-worker`, `migrate`) passed the same local contents smoke on 10 December — so all eight now have one. The chart installed on kind with seven ready services and an HPA reading CPU on 11 December, but the load path failed before a scale event. No image has been pushed to a registry or deployed to a public service.
 
 The precision and recall above describe only this deterministic synthetic generator. No real-player detection claim is made, and no throughput or latency claim beyond the one-laptop measurements above.
