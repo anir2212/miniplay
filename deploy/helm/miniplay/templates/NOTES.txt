@@ -1,8 +1,9 @@
 MiniPlay chart {{ .Chart.Version }} rendered for release {{ .Release.Name }}.
 
 Check that all service Deployments become ready after installation. The first
-local kind install on 11 December 2026 reached seven ready services; a scale
-event for score-svc remains unverified.
+local kind install on 11 December 2026 reached seven ready services. On 24
+December 2026, with a 512Mi gateway memory limit, score-svc scaled from 1 to 2
+replicas under load on one local kind node; this is not a capacity result.
 
 It expects Secret "{{ .Values.existingSecret }}" with DATABASE_URL, REDIS_URL,
 MINIPLAY_HMAC_SECRET and MINIPLAY_ADMIN_TOKEN, and PostgreSQL, Redis and Kafka

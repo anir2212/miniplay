@@ -1,0 +1,1401 @@
+{
+  "protocol": "docs/KIND_LIVE_SOCKET_DIAGNOSTIC_PROTOCOL.md",
+  "protocol_sha256": "35d0b368d83d6d296cce7b51cbf1f6782643dc179856b6458afc5aaaf74d73b2",
+  "project_commit": "78071771ce831c621f4e11f2994255dd72bec7ff",
+  "tree_clean_except_untracked": true,
+  "started_at": "2026-12-24T08:17:23Z",
+  "free_disk_gib_start": 57.13,
+  "phases": {
+    "phase1": {
+      "label": "p1",
+      "total_rate": 60,
+      "per_pod_rate": 30.0,
+      "duration_s": 150,
+      "start": "2026-12-24T08:19:46Z",
+      "end": "2026-12-24T08:22:52Z",
+      "probe_phases": {
+        "probe-p1-a": "Succeeded",
+        "probe-p1-b": "Succeeded"
+      },
+      "probe_reports": {
+        "probe-p1-a": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 30,
+            "watchers": 0
+          },
+          "elapsedSeconds": 179.968716915,
+          "results": {
+            "live_connect": {
+              "count": 0,
+              "p50Ms": 0,
+              "p95Ms": 0,
+              "p99Ms": 0,
+              "maxMs": 0,
+              "errors": 865,
+              "errorDetails": {
+                "other errors (sample limit reached)": 702,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": dial tcp 10.96.212.135:8080: connect: connection refused": 156,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:45620->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:46114->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:46128->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54666->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54682->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54688->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54702->10.96.212.135:8080: read: connection reset by peer": 1
+              }
+            },
+            "live_rank_frame": {
+              "count": 1608,
+              "p50Ms": 12.846,
+              "p95Ms": 49.468,
+              "p99Ms": 126.131,
+              "maxMs": 440.737,
+              "errors": 536,
+              "errorDetails": {
+                "no rank frame within 15s": 536
+              }
+            },
+            "score": {
+              "count": 2144,
+              "p50Ms": 5.15,
+              "p95Ms": 6676.53,
+              "p99Ms": 9425.701,
+              "maxMs": 10003.263,
+              "status": {
+                "200": 2144
+              },
+              "errors": 1491,
+              "errorDetails": {
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": EOF": 2,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)": 1241,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": dial tcp 10.96.212.135:8080: connect: connection refused": 181,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.18:46482->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.18:48016->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.18:48034->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.18:59138->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.18:60462->10.96.212.135:8080: read: connection reset by peer": 1,
+                "other errors (sample limit reached)": 62
+              }
+            },
+            "session": {
+              "count": 3635,
+              "p50Ms": 1.042,
+              "p95Ms": 14.188,
+              "p99Ms": 46.017,
+              "maxMs": 191.165,
+              "status": {
+                "200": 3635
+              },
+              "errors": 1,
+              "errorDetails": {
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/sessions\": EOF": 1
+              }
+            },
+            "start_lag": {
+              "count": 4501,
+              "p50Ms": 0.785,
+              "p95Ms": 3.593,
+              "p99Ms": 16.473,
+              "maxMs": 121.169,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 4501,
+          "watcherFrames": 0
+        },
+        "probe-p1-b": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 30,
+            "watchers": 0
+          },
+          "elapsedSeconds": 180.001635457,
+          "results": {
+            "live_connect": {
+              "count": 0,
+              "p50Ms": 0,
+              "p95Ms": 0,
+              "p99Ms": 0,
+              "maxMs": 0,
+              "errors": 869,
+              "errorDetails": {
+                "other errors (sample limit reached)": 705,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": dial tcp 10.96.212.135:8080: connect: connection refused": 157,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:39592->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:43164->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:43170->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50752->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50802->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50810->10.96.212.135:8080: read: connection reset by peer": 1,
+                "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50812->10.96.212.135:8080: read: connection reset by peer": 1
+              }
+            },
+            "live_rank_frame": {
+              "count": 1609,
+              "p50Ms": 12.693,
+              "p95Ms": 48.957,
+              "p99Ms": 106.867,
+              "maxMs": 438.423,
+              "errors": 537,
+              "errorDetails": {
+                "no rank frame within 15s": 537
+              }
+            },
+            "score": {
+              "count": 2146,
+              "p50Ms": 4.902,
+              "p95Ms": 6705.176,
+              "p99Ms": 9398.417,
+              "maxMs": 9980.497,
+              "status": {
+                "200": 2146
+              },
+              "errors": 1485,
+              "errorDetails": {
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": EOF": 7,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)": 1237,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": dial tcp 10.96.212.135:8080: connect: connection refused": 178,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.19:32890->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.19:32930->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.19:41746->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.19:41752->10.96.212.135:8080: read: connection reset by peer": 1,
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/scores\": read tcp 10.244.0.19:43816->10.96.212.135:8080: read: connection reset by peer": 1,
+                "other errors (sample limit reached)": 58
+              }
+            },
+            "session": {
+              "count": 3631,
+              "p50Ms": 1.038,
+              "p95Ms": 14.089,
+              "p99Ms": 44.649,
+              "maxMs": 158.54,
+              "status": {
+                "200": 3631
+              },
+              "errors": 1,
+              "errorDetails": {
+                "Post \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/sessions\": EOF": 1
+              }
+            },
+            "start_lag": {
+              "count": 4501,
+              "p50Ms": 0.779,
+              "p95Ms": 3.703,
+              "p99Ms": 15.868,
+              "maxMs": 96.066,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 4501,
+          "watcherFrames": 0
+        }
+      },
+      "live_connect_combined": {
+        "errors": 1734,
+        "errorDetails": {
+          "other errors (sample limit reached)": 1407,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": dial tcp 10.96.212.135:8080: connect: connection refused": 313,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:45620->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:46114->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:46128->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54666->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54682->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54688->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.18:54702->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:39592->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:43164->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:43170->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50752->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50802->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50810->10.96.212.135:8080: read: connection reset by peer": 1,
+          "websocket HTTP 0: failed to WebSocket dial: failed to send handshake request: Get \"http://miniplay-gateway.miniplay.svc.cluster.local:8080/api/boards/live?game=rhythm&period=all&user=<synthetic-user>\": read tcp 10.244.0.19:50812->10.96.212.135:8080: read: connection reset by peer": 1
+        }
+      },
+      "pods_before": {
+        "miniplay-admin-svc-85bdb96887-gdxv6": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-bb8f59965-qvbkz": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-hbx8m": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-cjmf5": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zlc77": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-b5rjq": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-ndmgq": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        }
+      },
+      "pods_after": {
+        "miniplay-admin-svc-85bdb96887-gdxv6": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-bb8f59965-qvbkz": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 4,
+          "last_terminated": {
+            "containerID": "containerd://3dd25858a3192d7229af93c5274a6f08aab91c5242bacb7db21d854ff992da28",
+            "exitCode": 137,
+            "finishedAt": "2026-12-24T08:21:56Z",
+            "reason": "OOMKilled",
+            "startedAt": "2026-12-24T08:21:48Z"
+          },
+          "memory_limit": "128Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-hbx8m": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-cjmf5": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zlc77": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-b5rjq": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-ndmgq": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "probe-p1-a": {
+          "deployment": "probe-p1-a",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        },
+        "probe-p1-b": {
+          "deployment": "probe-p1-b",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        }
+      },
+      "top_samples": [
+        {
+          "at": "2026-12-24T08:19:47Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "3m",
+              "2Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "3Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:19:57Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "3m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "34m",
+              "26Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "26m",
+              "22Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "10m",
+              "5Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "3Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:20:07Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "3m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "34m",
+              "26Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "26m",
+              "22Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "10m",
+              "5Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "3Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:20:17Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "871m",
+              "91Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1000m",
+              "45Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "25m",
+              "5Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "54m",
+              "7Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "28m",
+              "6Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "52m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "625m",
+              "20Mi"
+            ],
+            [
+              "probe-p1-b",
+              "613m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:20:28Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "1317m",
+              "122Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1249m",
+              "46Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "42m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "54m",
+              "7Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "90m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "729m",
+              "20Mi"
+            ],
+            [
+              "probe-p1-b",
+              "725m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:20:38Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "1317m",
+              "122Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1249m",
+              "46Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "42m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "54m",
+              "7Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "90m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "729m",
+              "20Mi"
+            ],
+            [
+              "probe-p1-b",
+              "725m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:20:49Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "2m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1249m",
+              "46Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "33m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "112m",
+              "8Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "36m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "70m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "701m",
+              "21Mi"
+            ],
+            [
+              "probe-p1-b",
+              "523m",
+              "27Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:20:59Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "847m",
+              "86Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "805m",
+              "44Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "28m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "107m",
+              "11Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "28m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "61m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "372m",
+              "34Mi"
+            ],
+            [
+              "probe-p1-b",
+              "500m",
+              "32Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:21:09Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-gateway-bb8f59965-qvbkz",
+              "847m",
+              "86Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "805m",
+              "44Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "28m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "107m",
+              "11Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "28m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "61m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "372m",
+              "34Mi"
+            ],
+            [
+              "probe-p1-b",
+              "500m",
+              "32Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:21:20Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "958m",
+              "51Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "33m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "76m",
+              "11Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "60m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "558m",
+              "27Mi"
+            ],
+            [
+              "probe-p1-b",
+              "624m",
+              "26Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:21:30Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "412m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "12m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "41m",
+              "24Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "24m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "223m",
+              "52Mi"
+            ],
+            [
+              "probe-p1-b",
+              "158m",
+              "49Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:21:40Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "412m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "12m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "41m",
+              "24Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "24m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "223m",
+              "52Mi"
+            ],
+            [
+              "probe-p1-b",
+              "158m",
+              "49Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:21:50Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "2m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "101m",
+              "57Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "4m",
+              "23Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "13m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "134m",
+              "62Mi"
+            ],
+            [
+              "probe-p1-b",
+              "155m",
+              "53Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:22:01Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "2m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1m",
+              "57Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "4m",
+              "23Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "24m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "141m",
+              "65Mi"
+            ],
+            [
+              "probe-p1-b",
+              "108m",
+              "58Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:22:11Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "2m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1m",
+              "57Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "4m",
+              "23Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "24m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "141m",
+              "65Mi"
+            ],
+            [
+              "probe-p1-b",
+              "108m",
+              "58Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:22:21Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "2m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "114m",
+              "75Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "2m",
+              "23Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "16m",
+              "11Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "137m",
+              "71Mi"
+            ],
+            [
+              "probe-p1-b",
+              "141m",
+              "52Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:22:31Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "2m",
+              "75Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "1m",
+              "23Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "1m",
+              "11Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "1m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "137m",
+              "71Mi"
+            ],
+            [
+              "probe-p1-b",
+              "82m",
+              "76Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:22:41Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1m",
+              "75Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "1m",
+              "24Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "1m",
+              "11Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "probe-p1-a",
+              "43m",
+              "69Mi"
+            ],
+            [
+              "probe-p1-b",
+              "41m",
+              "68Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:22:52Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-gdxv6",
+              "1m",
+              "4Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-hbx8m",
+              "1m",
+              "75Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-cjmf5",
+              "2m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zlc77",
+              "1m",
+              "24Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-b5rjq",
+              "1m",
+              "11Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-ndmgq",
+              "2m",
+              "7Mi"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        "TIME                   TYPE      REASON                         OBJECT                                       MESSAGE",
+        "2026-12-24T08:18:52Z   Normal    Started                        miniplay-migrate-nqflr                       Container started",
+        "2026-12-24T08:18:52Z   Normal    Created                        miniplay-migrate-nqflr                       Container created",
+        "2026-12-24T08:18:52Z   Normal    Pulled                         miniplay-migrate-nqflr                       Container image \"miniplay/migrate:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:52Z   Normal    Scheduled                      miniplay-migrate-nqflr                       Successfully assigned miniplay/miniplay-migrate-nqflr to miniplay-diag-control-plane",
+        "2026-12-24T08:18:52Z   Normal    SuccessfulCreate               miniplay-migrate                             Created pod: miniplay-migrate-nqflr",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-outbox-publisher-66df4d9d66         Created pod: miniplay-outbox-publisher-66df4d9d66-cjmf5",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-gateway                             Scaled up replica set miniplay-gateway-bb8f59965 from 0 to 1",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-session-svc-778d8d54cd              Created pod: miniplay-session-svc-778d8d54cd-b5rjq",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-score-svc                           Scaled up replica set miniplay-score-svc-6988678599 from 0 to 1",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-score-svc-6988678599                Created pod: miniplay-score-svc-6988678599-zlc77",
+        "2026-12-24T08:18:55Z   Normal    Scheduled                      miniplay-score-svc-6988678599-zlc77          Successfully assigned miniplay/miniplay-score-svc-6988678599-zlc77 to miniplay-diag-control-plane",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-outbox-publisher                    Scaled up replica set miniplay-outbox-publisher-66df4d9d66 from 0 to 1",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-admin-svc-85bdb96887                Created pod: miniplay-admin-svc-85bdb96887-gdxv6",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-gateway-bb8f59965                   Created pod: miniplay-gateway-bb8f59965-qvbkz",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-admin-svc                           Scaled up replica set miniplay-admin-svc-85bdb96887 from 0 to 1",
+        "2026-12-24T08:18:55Z   Normal    Scheduled                      miniplay-leaderboard-svc-7b998666cd-hbx8m    Successfully assigned miniplay/miniplay-leaderboard-svc-7b998666cd-hbx8m to miniplay-diag-control-plane",
+        "2026-12-24T08:18:55Z   Normal    Scheduled                      miniplay-admin-svc-85bdb96887-gdxv6          Successfully assigned miniplay/miniplay-admin-svc-85bdb96887-gdxv6 to miniplay-diag-control-plane",
+        "2026-12-24T08:18:55Z   Normal    Scheduled                      miniplay-outbox-publisher-66df4d9d66-cjmf5   Successfully assigned miniplay/miniplay-outbox-publisher-66df4d9d66-cjmf5 to miniplay-diag-control-plane",
+        "2026-12-24T08:18:55Z   Normal    Completed                      miniplay-migrate                             Job completed",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-session-svc                         Scaled up replica set miniplay-session-svc-778d8d54cd from 0 to 1",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-leaderboard-svc-7b998666cd          Created pod: miniplay-leaderboard-svc-7b998666cd-hbx8m",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-leaderboard-svc                     Scaled up replica set miniplay-leaderboard-svc-7b998666cd from 0 to 1",
+        "2026-12-24T08:18:55Z   Normal    Scheduled                      miniplay-stats-worker-648c9c668-ndmgq        Successfully assigned miniplay/miniplay-stats-worker-648c9c668-ndmgq to miniplay-diag-control-plane",
+        "2026-12-24T08:18:55Z   Normal    SuccessfulCreate               miniplay-stats-worker-648c9c668              Created pod: miniplay-stats-worker-648c9c668-ndmgq",
+        "2026-12-24T08:18:55Z   Normal    ScalingReplicaSet              miniplay-stats-worker                        Scaled up replica set miniplay-stats-worker-648c9c668 from 0 to 1",
+        "2026-12-24T08:18:56Z   Normal    Pulled                         miniplay-leaderboard-svc-7b998666cd-hbx8m    Container image \"miniplay/leaderboard-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:56Z   Normal    Pulled                         miniplay-session-svc-778d8d54cd-b5rjq        Container image \"miniplay/session-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:56Z   Normal    Started                        miniplay-leaderboard-svc-7b998666cd-hbx8m    Container started",
+        "2026-12-24T08:18:56Z   Normal    Created                        miniplay-leaderboard-svc-7b998666cd-hbx8m    Container created",
+        "2026-12-24T08:18:56Z   Normal    Pulled                         miniplay-outbox-publisher-66df4d9d66-cjmf5   Container image \"miniplay/outbox-publisher:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:56Z   Normal    Created                        miniplay-outbox-publisher-66df4d9d66-cjmf5   Container created",
+        "2026-12-24T08:18:56Z   Normal    Started                        miniplay-outbox-publisher-66df4d9d66-cjmf5   Container started",
+        "2026-12-24T08:18:56Z   Normal    Pulled                         miniplay-admin-svc-85bdb96887-gdxv6          Container image \"miniplay/admin-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:56Z   Normal    Created                        miniplay-admin-svc-85bdb96887-gdxv6          Container created",
+        "2026-12-24T08:18:56Z   Normal    Started                        miniplay-stats-worker-648c9c668-ndmgq        Container started",
+        "2026-12-24T08:18:56Z   Normal    Pulled                         miniplay-score-svc-6988678599-zlc77          Container image \"miniplay/score-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:56Z   Normal    Created                        miniplay-score-svc-6988678599-zlc77          Container created",
+        "2026-12-24T08:18:56Z   Normal    Started                        miniplay-score-svc-6988678599-zlc77          Container started",
+        "2026-12-24T08:18:56Z   Warning   Unhealthy                      miniplay-score-svc-6988678599-zlc77          Readiness probe failed: Get \"http://10.244.0.11:8082/health\": dial tcp 10.244.0.11:8082: connect: connection refused",
+        "2026-12-24T08:18:56Z   Normal    Created                        miniplay-stats-worker-648c9c668-ndmgq        Container created",
+        "2026-12-24T08:18:56Z   Normal    Pulled                         miniplay-stats-worker-648c9c668-ndmgq        Container image \"miniplay/stats-worker:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:18:56Z   Normal    Started                        miniplay-admin-svc-85bdb96887-gdxv6          Container started",
+        "2026-12-24T08:18:56Z   Warning   Unhealthy                      miniplay-admin-svc-85bdb96887-gdxv6          Readiness probe failed: Get \"http://10.244.0.14:8084/health\": dial tcp 10.244.0.14:8084: connect: connection refused",
+        "2026-12-24T08:18:56Z   Normal    Scheduled                      miniplay-gateway-bb8f59965-qvbkz             Successfully assigned miniplay/miniplay-gateway-bb8f59965-qvbkz to miniplay-diag-control-plane",
+        "2026-12-24T08:18:56Z   Warning   Unhealthy                      miniplay-session-svc-778d8d54cd-b5rjq        Readiness probe failed: Get \"http://10.244.0.17:8081/health\": dial tcp 10.244.0.17:8081: connect: connection refused",
+        "2026-12-24T08:18:56Z   Normal    Scheduled                      miniplay-session-svc-778d8d54cd-b5rjq        Successfully assigned miniplay/miniplay-session-svc-778d8d54cd-b5rjq to miniplay-diag-control-plane",
+        "2026-12-24T08:18:56Z   Warning   Unhealthy                      miniplay-leaderboard-svc-7b998666cd-hbx8m    Readiness probe failed: Get \"http://10.244.0.15:8083/health\": dial tcp 10.244.0.15:8083: connect: connection refused",
+        "2026-12-24T08:18:56Z   Normal    Created                        miniplay-session-svc-778d8d54cd-b5rjq        Container created",
+        "2026-12-24T08:18:56Z   Normal    Started                        miniplay-session-svc-778d8d54cd-b5rjq        Container started",
+        "2026-12-24T08:19:11Z   Warning   FailedComputeMetricsReplicas   miniplay-score-svc                           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:19:11Z   Warning   FailedGetResourceMetric        miniplay-score-svc                           failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:19:26Z   Warning   FailedGetResourceMetric        miniplay-score-svc                           failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)",
+        "2026-12-24T08:19:26Z   Warning   FailedComputeMetricsReplicas   miniplay-score-svc                           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)",
+        "2026-12-24T08:19:46Z   Normal    Scheduled                      probe-p1-b                                   Successfully assigned miniplay/probe-p1-b to miniplay-diag-control-plane",
+        "2026-12-24T08:19:46Z   Normal    Scheduled                      probe-p1-a                                   Successfully assigned miniplay/probe-p1-a to miniplay-diag-control-plane",
+        "2026-12-24T08:19:47Z   Normal    Started                        probe-p1-a                                   Container started",
+        "2026-12-24T08:19:47Z   Normal    Started                        probe-p1-b                                   Container started",
+        "2026-12-24T08:19:47Z   Normal    Created                        probe-p1-b                                   Container created",
+        "2026-12-24T08:19:47Z   Normal    Pulled                         probe-p1-b                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:19:47Z   Normal    Pulled                         probe-p1-a                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:19:47Z   Normal    Created                        probe-p1-a                                   Container created",
+        "2026-12-24T08:22:11Z   Warning   BackOff                        miniplay-gateway-bb8f59965-qvbkz             Back-off restarting failed container gateway in pod miniplay-gateway-bb8f59965-qvbkz_miniplay(3bc91382-f86a-4af3-b8fc-78203137cfd6)",
+        "2026-12-24T08:22:37Z   Warning   Unhealthy                      miniplay-gateway-bb8f59965-qvbkz             Readiness probe failed: Get \"http://10.244.0.16:8080/api/health\": dial tcp 10.244.0.16:8080: connect: connection refused",
+        "2026-12-24T08:22:37Z   Normal    Started                        miniplay-gateway-bb8f59965-qvbkz             Container started",
+        "2026-12-24T08:22:37Z   Normal    Created                        miniplay-gateway-bb8f59965-qvbkz             Container created",
+        "2026-12-24T08:22:37Z   Normal    Pulled                         miniplay-gateway-bb8f59965-qvbkz             Container image \"miniplay/gateway:diag-20261224\" already present on machine and can be accessed by the pod"
+      ],
+      "hpa_after": {
+        "miniplay-score-svc": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-24T08:18:55Z",
+              "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+              "reason": "ScaleDownStabilized",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:19:41Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:19:41Z",
+              "message": "the desired count is within the acceptable range",
+              "reason": "DesiredWithinRange",
+              "status": "False",
+              "type": "ScalingLimited"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 0,
+                  "averageValue": "1m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 1,
+          "desiredReplicas": 1,
+          "observedGeneration": 1
+        }
+      },
+      "evaluation": {
+        "rule": "R4",
+        "live_connect_errors": 1734,
+        "runs_started": 9002,
+        "error_share": 0.1926,
+        "detail_kinds": {
+          "connection_level": 327,
+          "http_status": 0,
+          "unclassified": 1407
+        },
+        "oom_killed": [
+          "gateway"
+        ]
+      },
+      "reports_missing": []
+    }
+  },
+  "scope": "Unscored diagnostic on one laptop, one kind node, load generator on the same machine, synthetic users. Not a capacity or production result.",
+  "setup": {
+    "hpa_scaling_active_before_rung": true,
+    "hpa_before": {
+      "miniplay-score-svc": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-24T08:18:55Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-24T08:19:41Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-24T08:19:41Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "1m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 1,
+        "desiredReplicas": 1,
+        "observedGeneration": 1
+      }
+    },
+    "metrics_server_manifest": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml",
+    "versions": {
+      "kind": "kind v0.33.0 go1.27.0 darwin/arm64",
+      "kubectl": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"34\",\n    \"gitVersion\": \"v1.34.1\",\n    \"gitCommit\": \"93248f9ae092f571eb870b7664c534bfc7d00f03\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2025-09-09T19:44:50Z\",\n    \"goVersion\": \"go1.24.6\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.7.1\"\n}",
+      "helm": "v4.3.3+gcd79a89",
+      "node": "v1.37.0"
+    },
+    "images": {
+      "gateway": "c1a3f8a58215",
+      "session-svc": "aa71342a4392",
+      "score-svc": "056be762f882",
+      "leaderboard-svc": "292058908392",
+      "admin-svc": "f6a99013d745",
+      "outbox-publisher": "b8945249a70a",
+      "stats-worker": "439efcc3469e",
+      "migrate": "b2736a6adb3b",
+      "load-probe": "f85ecc25f7c5"
+    }
+  },
+  "cluster_deleted": true,
+  "free_disk_gib_end": 55.71,
+  "finished_at": "2026-12-24T08:22:54Z"
+}
