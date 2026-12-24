@@ -1,0 +1,4995 @@
+{
+  "protocol": "docs/KIND_GATEWAY_MEMORY_PROTOCOL.md",
+  "protocol_sha256": "5f57b1f774fd944e5a39983fda3bf4bceffd5fab9e7c1cdbecbe87043c1ce6cc",
+  "earlier_evidence_sha256": "f7cfb3fe89f93afed78943894b1816428e7a2a9bbaf3c47f1a415b1dc6b82539",
+  "project_commit": "5c9bd23d1235e76fd5a9e59f593d5efae660ff01",
+  "tree_clean_except_untracked": true,
+  "helm_override": [
+    "--set",
+    "gateway.resources.limits.memory=512Mi"
+  ],
+  "started_at": "2026-12-24T08:33:18Z",
+  "free_disk_gib_start": 57.59,
+  "phases": {
+    "rung": {
+      "label": "g1",
+      "total_rate": 60,
+      "per_pod_rate": 30.0,
+      "duration_s": 150,
+      "start": "2026-12-24T08:35:08Z",
+      "end": "2026-12-24T08:37:51Z",
+      "probe_phases": {
+        "probe-g1-a": "Succeeded",
+        "probe-g1-b": "Succeeded"
+      },
+      "probe_reports": {
+        "probe-g1-a": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 30,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.209905156,
+          "results": {
+            "live_rank_frame": {
+              "count": 4501,
+              "p50Ms": 8.912,
+              "p95Ms": 34.252,
+              "p99Ms": 150.35,
+              "maxMs": 632.391,
+              "errors": 0
+            },
+            "score": {
+              "count": 4501,
+              "p50Ms": 2.516,
+              "p95Ms": 21.382,
+              "p99Ms": 104.499,
+              "maxMs": 404.405,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 4501,
+              "p50Ms": 0.7,
+              "p95Ms": 4.662,
+              "p99Ms": 23.907,
+              "maxMs": 295.79,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 4501,
+              "p50Ms": 0.695,
+              "p95Ms": 3.149,
+              "p99Ms": 22.118,
+              "maxMs": 264.035,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 4501,
+          "watcherFrames": 0
+        },
+        "probe-g1-b": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 30,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.209533281,
+          "results": {
+            "live_rank_frame": {
+              "count": 4501,
+              "p50Ms": 8.836,
+              "p95Ms": 33.258,
+              "p99Ms": 159.793,
+              "maxMs": 648.897,
+              "errors": 0
+            },
+            "score": {
+              "count": 4501,
+              "p50Ms": 2.511,
+              "p95Ms": 21.398,
+              "p99Ms": 123.647,
+              "maxMs": 639.938,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 4501,
+              "p50Ms": 0.694,
+              "p95Ms": 5.106,
+              "p99Ms": 28.244,
+              "maxMs": 140.668,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 4501,
+              "p50Ms": 0.687,
+              "p95Ms": 2.82,
+              "p99Ms": 21.527,
+              "maxMs": 223.609,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 4501,
+          "watcherFrames": 0
+        }
+      },
+      "live_connect_combined": {
+        "errors": 0,
+        "errorDetails": {}
+      },
+      "pods_before": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        }
+      },
+      "pods_after": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "probe-g1-a": {
+          "deployment": "probe-g1-a",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        },
+        "probe-g1-b": {
+          "deployment": "probe-g1-b",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        }
+      },
+      "top_samples": [
+        {
+          "at": "2026-12-24T08:35:08Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "3m",
+              "1Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "4m",
+              "2Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "6m",
+              "3Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:35:18Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "83m",
+              "36Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "17m",
+              "5Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "1m",
+              "3Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:35:28Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "83m",
+              "36Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "5m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "17m",
+              "5Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "1m",
+              "3Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:35:38Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "850m",
+              "92Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "221m",
+              "43Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "4m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "52m",
+              "8Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "7m",
+              "4Mi"
+            ],
+            [
+              "probe-g1-a",
+              "535m",
+              "20Mi"
+            ],
+            [
+              "probe-g1-b",
+              "165m",
+              "20Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:35:48Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "850m",
+              "92Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1009m",
+              "44Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "6Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "66m",
+              "8Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "48m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "611m",
+              "20Mi"
+            ],
+            [
+              "probe-g1-b",
+              "571m",
+              "19Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:35:58Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "850m",
+              "92Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1009m",
+              "44Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "6Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "66m",
+              "8Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "48m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "611m",
+              "20Mi"
+            ],
+            [
+              "probe-g1-b",
+              "571m",
+              "19Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:36:09Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1101m",
+              "124Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1034m",
+              "50Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "112m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "49m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "599m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "605m",
+              "20Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:36:19Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1251m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1187m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "46m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "101m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "89m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "669m",
+              "22Mi"
+            ],
+            [
+              "probe-g1-b",
+              "643m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:36:29Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1251m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1187m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "46m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "101m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "89m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "669m",
+              "22Mi"
+            ],
+            [
+              "probe-g1-b",
+              "643m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:36:39Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1119m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1059m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "25m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "63m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "28m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "56m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "586m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "579m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:36:49Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1086m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "989m",
+              "51Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "17m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "52m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "20m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "40m",
+              "8Mi"
+            ],
+            [
+              "probe-g1-a",
+              "579m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "584m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:37:00Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1086m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "989m",
+              "51Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "17m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "52m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "20m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "40m",
+              "8Mi"
+            ],
+            [
+              "probe-g1-a",
+              "579m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "584m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:37:10Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1086m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1022m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "18m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "54m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "20m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "40m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "584m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "584m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:37:20Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1124m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1022m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "19m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "59m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "41m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "624m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "607m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:37:30Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1124m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1022m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "19m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "59m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "41m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "624m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "607m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:37:40Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1118m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1047m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "56m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "45m",
+              "7Mi"
+            ],
+            [
+              "probe-g1-a",
+              "641m",
+              "21Mi"
+            ],
+            [
+              "probe-g1-b",
+              "622m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:37:50Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1161m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1109m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "70m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "39m",
+              "7Mi"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        "TIME                   TYPE      REASON                         OBJECT                                       MESSAGE",
+        "2026-12-24T08:34:44Z   Normal    SuccessfulCreate               miniplay-migrate                             Created pod: miniplay-migrate-zb79l",
+        "2026-12-24T08:34:44Z   Normal    Scheduled                      miniplay-migrate-zb79l                       Successfully assigned miniplay/miniplay-migrate-zb79l to miniplay-diag-control-plane",
+        "2026-12-24T08:34:44Z   Normal    Pulled                         miniplay-migrate-zb79l                       Container image \"miniplay/migrate:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:44Z   Normal    Created                        miniplay-migrate-zb79l                       Container created",
+        "2026-12-24T08:34:44Z   Normal    Started                        miniplay-migrate-zb79l                       Container started",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-score-svc-6988678599                Created pod: miniplay-score-svc-6988678599-zllxk",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-outbox-publisher-66df4d9d66         Created pod: miniplay-outbox-publisher-66df4d9d66-g6m95",
+        "2026-12-24T08:34:47Z   Normal    Completed                      miniplay-migrate                             Job completed",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-outbox-publisher                    Scaled up replica set miniplay-outbox-publisher-66df4d9d66 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-leaderboard-svc-7b998666cd          Created pod: miniplay-leaderboard-svc-7b998666cd-6g6xb",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-score-svc                           Scaled up replica set miniplay-score-svc-6988678599 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-gateway-6c9c576555                  Created pod: miniplay-gateway-6c9c576555-q7pql",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-gateway                             Scaled up replica set miniplay-gateway-6c9c576555 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-stats-worker-648c9c668              Created pod: miniplay-stats-worker-648c9c668-m5sl9",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-stats-worker                        Scaled up replica set miniplay-stats-worker-648c9c668 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-leaderboard-svc                     Scaled up replica set miniplay-leaderboard-svc-7b998666cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container created",
+        "2026-12-24T08:34:48Z   Warning   FailedGetResourceMetric        miniplay-score-svc                           failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container started",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-admin-svc-85bdb96887-9snnq          Successfully assigned miniplay/miniplay-admin-svc-85bdb96887-9snnq to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-leaderboard-svc-7b998666cd-6g6xb    Container image \"miniplay/leaderboard-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Successfully assigned miniplay/miniplay-leaderboard-svc-7b998666cd-6g6xb to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-gateway-6c9c576555-q7pql            Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-gateway-6c9c576555-q7pql            Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-gateway-6c9c576555-q7pql            Container image \"miniplay/gateway:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-gateway-6c9c576555-q7pql            Successfully assigned miniplay/miniplay-gateway-6c9c576555-q7pql to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-outbox-publisher-66df4d9d66-g6m95   Successfully assigned miniplay/miniplay-outbox-publisher-66df4d9d66-g6m95 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-outbox-publisher-66df4d9d66-g6m95   Container image \"miniplay/outbox-publisher:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container started",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-admin-svc                           Scaled up replica set miniplay-admin-svc-85bdb96887 from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-admin-svc-85bdb96887                Created pod: miniplay-admin-svc-85bdb96887-9snnq",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-score-svc-6988678599-zllxk          Successfully assigned miniplay/miniplay-score-svc-6988678599-zllxk to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-score-svc-6988678599-zllxk          Container image \"miniplay/score-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-score-svc-6988678599-zllxk          Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-score-svc-6988678599-zllxk          Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-score-svc-6988678599-zllxk          Readiness probe failed: Get \"http://10.244.0.13:8082/health\": dial tcp 10.244.0.13:8082: connect: connection refused",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-admin-svc-85bdb96887-9snnq          Readiness probe failed: Get \"http://10.244.0.17:8084/health\": dial tcp 10.244.0.17:8084: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-admin-svc-85bdb96887-9snnq          Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Readiness probe failed: Get \"http://10.244.0.12:8083/health\": dial tcp 10.244.0.12:8083: connect: connection refused",
+        "2026-12-24T08:34:48Z   Warning   FailedComputeMetricsReplicas   miniplay-score-svc                           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-session-svc-778d8d54cd-zrrbt        Successfully assigned miniplay/miniplay-session-svc-778d8d54cd-zrrbt to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-session-svc-778d8d54cd-zrrbt        Container image \"miniplay/session-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-session-svc-778d8d54cd-zrrbt        Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-session-svc-778d8d54cd-zrrbt        Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-session-svc-778d8d54cd-zrrbt        Readiness probe failed: Get \"http://10.244.0.16:8081/health\": dial tcp 10.244.0.16:8081: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-session-svc-778d8d54cd              Created pod: miniplay-session-svc-778d8d54cd-zrrbt",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-session-svc                         Scaled up replica set miniplay-session-svc-778d8d54cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-stats-worker-648c9c668-m5sl9        Successfully assigned miniplay/miniplay-stats-worker-648c9c668-m5sl9 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-stats-worker-648c9c668-m5sl9        Container image \"miniplay/stats-worker:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-stats-worker-648c9c668-m5sl9        Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-stats-worker-648c9c668-m5sl9        Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-admin-svc-85bdb96887-9snnq          Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-admin-svc-85bdb96887-9snnq          Container image \"miniplay/admin-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-a                                   Successfully assigned miniplay/probe-g1-a to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-a                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-a                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-a                                   Container started",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-b                                   Successfully assigned miniplay/probe-g1-b to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-b                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-b                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-b                                   Container started"
+      ],
+      "hpa_after": {
+        "miniplay-score-svc": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-24T08:34:48Z",
+              "message": "recommended size matches current size",
+              "reason": "ReadyForNewScale",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the desired count is within the acceptable range",
+              "reason": "DesiredWithinRange",
+              "status": "False",
+              "type": "ScalingLimited"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 35,
+                  "averageValue": "70m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 1,
+          "desiredReplicas": 1,
+          "observedGeneration": 1
+        }
+      },
+      "evaluation": {
+        "rule": "R1",
+        "live_connect_errors": 0,
+        "runs_started": 9002,
+        "error_share": 0.0,
+        "detail_kinds": {
+          "connection_level": 0,
+          "http_status": 0,
+          "unclassified": 0
+        },
+        "oom_killed": []
+      },
+      "reports_missing": []
+    },
+    "hpa_60": {
+      "label": "g3r60",
+      "total_rate": 60,
+      "per_pod_rate": 30.0,
+      "duration_s": 150,
+      "start": "2026-12-24T08:37:51Z",
+      "end": "2026-12-24T08:40:35Z",
+      "probe_phases": {
+        "probe-g3r60-a": "Succeeded",
+        "probe-g3r60-b": "Succeeded"
+      },
+      "probe_reports": {
+        "probe-g3r60-a": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 30,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.20889874,
+          "results": {
+            "live_rank_frame": {
+              "count": 4501,
+              "p50Ms": 9.488,
+              "p95Ms": 49.498,
+              "p99Ms": 206.995,
+              "maxMs": 489.269,
+              "errors": 0
+            },
+            "score": {
+              "count": 4501,
+              "p50Ms": 2.84,
+              "p95Ms": 32.478,
+              "p99Ms": 161.544,
+              "maxMs": 433.213,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 4501,
+              "p50Ms": 0.729,
+              "p95Ms": 10.242,
+              "p99Ms": 42.219,
+              "maxMs": 315.41,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 4501,
+              "p50Ms": 0.873,
+              "p95Ms": 7.089,
+              "p99Ms": 23.495,
+              "maxMs": 224.745,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 4501,
+          "watcherFrames": 0
+        },
+        "probe-g3r60-b": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 30,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.218547615,
+          "results": {
+            "live_rank_frame": {
+              "count": 4501,
+              "p50Ms": 9.418,
+              "p95Ms": 49.162,
+              "p99Ms": 182.647,
+              "maxMs": 479.487,
+              "errors": 0
+            },
+            "score": {
+              "count": 4501,
+              "p50Ms": 2.804,
+              "p95Ms": 32.539,
+              "p99Ms": 141.276,
+              "maxMs": 438.894,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 4501,
+              "p50Ms": 0.75,
+              "p95Ms": 10.137,
+              "p99Ms": 35.893,
+              "maxMs": 277.255,
+              "status": {
+                "200": 4501
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 4501,
+              "p50Ms": 0.815,
+              "p95Ms": 6.46,
+              "p99Ms": 35.474,
+              "maxMs": 333.537,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 4501,
+          "watcherFrames": 0
+        }
+      },
+      "live_connect_combined": {
+        "errors": 0,
+        "errorDetails": {}
+      },
+      "pods_before": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        }
+      },
+      "pods_after": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "probe-g3r60-a": {
+          "deployment": "probe-g3r60-a",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        },
+        "probe-g3r60-b": {
+          "deployment": "probe-g3r60-b",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        }
+      },
+      "top_samples": [
+        {
+          "at": "2026-12-24T08:37:51Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1161m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1109m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "70m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "39m",
+              "7Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:38:01Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1161m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1109m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "70m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "39m",
+              "7Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:38:12Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "290m",
+              "63Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "412m",
+              "25Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "10m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "49m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "9m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "15m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "105m",
+              "19Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "107m",
+              "18Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:38:22Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "942m",
+              "104Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "458m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "13m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "19m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "30m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "623m",
+              "20Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "232m",
+              "20Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:38:32Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "942m",
+              "104Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "458m",
+              "48Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "13m",
+              "12Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "19m",
+              "7Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "30m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "623m",
+              "20Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "232m",
+              "20Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:38:42Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1191m",
+              "122Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1141m",
+              "51Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "24m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "77m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "34m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "68m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "677m",
+              "21Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "666m",
+              "21Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:38:53Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1252m",
+              "126Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1181m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "29m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "96m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "34m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "57m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "703m",
+              "21Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "707m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:39:03Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1329m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1180m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "26m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "82m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "30m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "55m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "683m",
+              "21Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "701m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:39:13Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1329m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1180m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "26m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "82m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "30m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "55m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "683m",
+              "21Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "701m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:39:23Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1307m",
+              "127Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1349m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "39m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "82m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "42m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "86m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "751m",
+              "21Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "701m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:39:34Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1340m",
+              "129Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1349m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "120m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "35m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "61m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "681m",
+              "22Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "712m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:39:44Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1340m",
+              "129Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1349m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "35m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "120m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "35m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "61m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "681m",
+              "22Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "712m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:39:54Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1343m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1217m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "34m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "120m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "38m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "68m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "706m",
+              "22Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "712m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:40:04Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1303m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1260m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "30m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "112m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "38m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "62m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "662m",
+              "22Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "724m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:40:15Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1303m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1260m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "30m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "112m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "38m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "62m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "662m",
+              "22Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "724m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:40:25Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1180m",
+              "130Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1106m",
+              "49Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "23m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "77m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "30m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "62m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r60-a",
+              "662m",
+              "22Mi"
+            ],
+            [
+              "probe-g3r60-b",
+              "647m",
+              "22Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:40:35Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1243m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1111m",
+              "45Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "67m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "25m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "50m",
+              "8Mi"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        "TIME                   TYPE      REASON                         OBJECT                                       MESSAGE",
+        "2026-12-24T08:34:44Z   Normal    SuccessfulCreate               miniplay-migrate                             Created pod: miniplay-migrate-zb79l",
+        "2026-12-24T08:34:44Z   Normal    Scheduled                      miniplay-migrate-zb79l                       Successfully assigned miniplay/miniplay-migrate-zb79l to miniplay-diag-control-plane",
+        "2026-12-24T08:34:44Z   Normal    Pulled                         miniplay-migrate-zb79l                       Container image \"miniplay/migrate:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:44Z   Normal    Created                        miniplay-migrate-zb79l                       Container created",
+        "2026-12-24T08:34:44Z   Normal    Started                        miniplay-migrate-zb79l                       Container started",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-score-svc-6988678599                Created pod: miniplay-score-svc-6988678599-zllxk",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-outbox-publisher-66df4d9d66         Created pod: miniplay-outbox-publisher-66df4d9d66-g6m95",
+        "2026-12-24T08:34:47Z   Normal    Completed                      miniplay-migrate                             Job completed",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-outbox-publisher                    Scaled up replica set miniplay-outbox-publisher-66df4d9d66 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-leaderboard-svc-7b998666cd          Created pod: miniplay-leaderboard-svc-7b998666cd-6g6xb",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-score-svc                           Scaled up replica set miniplay-score-svc-6988678599 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-gateway-6c9c576555                  Created pod: miniplay-gateway-6c9c576555-q7pql",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-gateway                             Scaled up replica set miniplay-gateway-6c9c576555 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-stats-worker-648c9c668              Created pod: miniplay-stats-worker-648c9c668-m5sl9",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-stats-worker                        Scaled up replica set miniplay-stats-worker-648c9c668 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-leaderboard-svc                     Scaled up replica set miniplay-leaderboard-svc-7b998666cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-score-svc-6988678599-zllxk          Container created",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-session-svc-778d8d54cd-zrrbt        Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-leaderboard-svc-7b998666cd-6g6xb    Container image \"miniplay/leaderboard-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Successfully assigned miniplay/miniplay-leaderboard-svc-7b998666cd-6g6xb to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-gateway-6c9c576555-q7pql            Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-gateway-6c9c576555-q7pql            Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-gateway-6c9c576555-q7pql            Container image \"miniplay/gateway:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-gateway-6c9c576555-q7pql            Successfully assigned miniplay/miniplay-gateway-6c9c576555-q7pql to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-outbox-publisher-66df4d9d66-g6m95   Successfully assigned miniplay/miniplay-outbox-publisher-66df4d9d66-g6m95 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-outbox-publisher-66df4d9d66-g6m95   Container image \"miniplay/outbox-publisher:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container started",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-admin-svc                           Scaled up replica set miniplay-admin-svc-85bdb96887 from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-admin-svc-85bdb96887                Created pod: miniplay-admin-svc-85bdb96887-9snnq",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-score-svc-6988678599-zllxk          Successfully assigned miniplay/miniplay-score-svc-6988678599-zllxk to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-score-svc-6988678599-zllxk          Container image \"miniplay/score-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-admin-svc-85bdb96887-9snnq          Successfully assigned miniplay/miniplay-admin-svc-85bdb96887-9snnq to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-score-svc-6988678599-zllxk          Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-score-svc-6988678599-zllxk          Readiness probe failed: Get \"http://10.244.0.13:8082/health\": dial tcp 10.244.0.13:8082: connect: connection refused",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-admin-svc-85bdb96887-9snnq          Readiness probe failed: Get \"http://10.244.0.17:8084/health\": dial tcp 10.244.0.17:8084: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-admin-svc-85bdb96887-9snnq          Container started",
+        "2026-12-24T08:34:48Z   Warning   FailedGetResourceMetric        miniplay-score-svc                           failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Warning   FailedComputeMetricsReplicas   miniplay-score-svc                           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-session-svc-778d8d54cd-zrrbt        Successfully assigned miniplay/miniplay-session-svc-778d8d54cd-zrrbt to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-session-svc-778d8d54cd-zrrbt        Container image \"miniplay/session-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Readiness probe failed: Get \"http://10.244.0.12:8083/health\": dial tcp 10.244.0.12:8083: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-session-svc-778d8d54cd-zrrbt        Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-session-svc-778d8d54cd-zrrbt        Readiness probe failed: Get \"http://10.244.0.16:8081/health\": dial tcp 10.244.0.16:8081: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-session-svc-778d8d54cd              Created pod: miniplay-session-svc-778d8d54cd-zrrbt",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-session-svc                         Scaled up replica set miniplay-session-svc-778d8d54cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-stats-worker-648c9c668-m5sl9        Successfully assigned miniplay/miniplay-stats-worker-648c9c668-m5sl9 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-stats-worker-648c9c668-m5sl9        Container image \"miniplay/stats-worker:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-stats-worker-648c9c668-m5sl9        Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-stats-worker-648c9c668-m5sl9        Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-admin-svc-85bdb96887-9snnq          Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-admin-svc-85bdb96887-9snnq          Container image \"miniplay/admin-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-a                                   Successfully assigned miniplay/probe-g1-a to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-a                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-a                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-a                                   Container started",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-b                                   Successfully assigned miniplay/probe-g1-b to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-b                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-b                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-b                                   Container started",
+        "2026-12-24T08:37:51Z   Normal    Scheduled                      probe-g3r60-a                                Successfully assigned miniplay/probe-g3r60-a to miniplay-diag-control-plane",
+        "2026-12-24T08:37:51Z   Normal    Pulled                         probe-g3r60-a                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:51Z   Normal    Created                        probe-g3r60-a                                Container created",
+        "2026-12-24T08:37:51Z   Normal    Scheduled                      probe-g3r60-b                                Successfully assigned miniplay/probe-g3r60-b to miniplay-diag-control-plane",
+        "2026-12-24T08:37:52Z   Normal    Started                        probe-g3r60-a                                Container started",
+        "2026-12-24T08:37:52Z   Normal    Pulled                         probe-g3r60-b                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:52Z   Normal    Created                        probe-g3r60-b                                Container created",
+        "2026-12-24T08:37:52Z   Normal    Started                        probe-g3r60-b                                Container started"
+      ],
+      "hpa_after": {
+        "miniplay-score-svc": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-24T08:34:48Z",
+              "message": "recommended size matches current size",
+              "reason": "ReadyForNewScale",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the desired count is within the acceptable range",
+              "reason": "DesiredWithinRange",
+              "status": "False",
+              "type": "ScalingLimited"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 33,
+                  "averageValue": "67m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 1,
+          "desiredReplicas": 1,
+          "observedGeneration": 1
+        }
+      },
+      "evaluation": {
+        "rule": "R1",
+        "live_connect_errors": 0,
+        "runs_started": 9002,
+        "error_share": 0.0,
+        "detail_kinds": {
+          "connection_level": 0,
+          "http_status": 0,
+          "unclassified": 0
+        },
+        "oom_killed": []
+      },
+      "reports_missing": [],
+      "scale_check": {
+        "score_svc_replicas": "1",
+        "hpa_desired": 1,
+        "successful_rescale_event": false,
+        "score_svc_peak_millicores": 120,
+        "live_connect_error_share": 0.0,
+        "gateway": {
+          "restarts_before": 0,
+          "restarts_after": 0,
+          "oom_killed_in_window": false
+        }
+      }
+    },
+    "hpa_90": {
+      "label": "g3r90",
+      "total_rate": 90,
+      "per_pod_rate": 45.0,
+      "duration_s": 150,
+      "start": "2026-12-24T08:40:36Z",
+      "end": "2026-12-24T08:43:20Z",
+      "probe_phases": {
+        "probe-g3r90-a": "Succeeded",
+        "probe-g3r90-b": "Succeeded"
+      },
+      "probe_reports": {
+        "probe-g3r90-a": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 45,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.212268741,
+          "results": {
+            "live_rank_frame": {
+              "count": 6751,
+              "p50Ms": 21.125,
+              "p95Ms": 55.648,
+              "p99Ms": 80.561,
+              "maxMs": 269.973,
+              "errors": 0
+            },
+            "score": {
+              "count": 6751,
+              "p50Ms": 8.937,
+              "p95Ms": 36.129,
+              "p99Ms": 59.218,
+              "maxMs": 182.914,
+              "status": {
+                "200": 6751
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 6751,
+              "p50Ms": 1.433,
+              "p95Ms": 16.978,
+              "p99Ms": 34.831,
+              "maxMs": 101.534,
+              "status": {
+                "200": 6751
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 6751,
+              "p50Ms": 1.101,
+              "p95Ms": 11.185,
+              "p99Ms": 21.587,
+              "maxMs": 59.079,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 6751,
+          "watcherFrames": 0
+        },
+        "probe-g3r90-b": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 45,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.213801782,
+          "results": {
+            "live_rank_frame": {
+              "count": 6751,
+              "p50Ms": 20.809,
+              "p95Ms": 55.445,
+              "p99Ms": 83.558,
+              "maxMs": 259.981,
+              "errors": 0
+            },
+            "score": {
+              "count": 6751,
+              "p50Ms": 8.881,
+              "p95Ms": 35.764,
+              "p99Ms": 56.836,
+              "maxMs": 191.379,
+              "status": {
+                "200": 6751
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 6751,
+              "p50Ms": 1.423,
+              "p95Ms": 15.314,
+              "p99Ms": 31.244,
+              "maxMs": 100.188,
+              "status": {
+                "200": 6751
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 6751,
+              "p50Ms": 1.105,
+              "p95Ms": 10.846,
+              "p99Ms": 22.086,
+              "maxMs": 64.34,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 6751,
+          "watcherFrames": 0
+        }
+      },
+      "live_connect_combined": {
+        "errors": 0,
+        "errorDetails": {}
+      },
+      "pods_before": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        }
+      },
+      "pods_after": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "probe-g3r90-a": {
+          "deployment": "probe-g3r90-a",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        },
+        "probe-g3r90-b": {
+          "deployment": "probe-g3r90-b",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        }
+      },
+      "top_samples": [
+        {
+          "at": "2026-12-24T08:40:36Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1243m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1111m",
+              "45Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "67m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "25m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "50m",
+              "8Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:40:46Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1243m",
+              "128Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1111m",
+              "45Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "67m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "25m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "50m",
+              "8Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:40:56Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "421m",
+              "121Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "189m",
+              "35Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "6m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "24m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "1m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "26m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "189m",
+              "29Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "196m",
+              "27Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:41:07Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "946m",
+              "129Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1438m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "63m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "34m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "46m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1121m",
+              "29Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1100m",
+              "28Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:41:17Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "946m",
+              "129Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1438m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "21m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "63m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "34m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "46m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1121m",
+              "29Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1100m",
+              "28Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:41:27Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2055m",
+              "167Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1978m",
+              "68Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "39m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "118m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "38m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "88m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1070m",
+              "30Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1094m",
+              "28Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:41:37Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2120m",
+              "183Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1934m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "40m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "128m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "43m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "94m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1078m",
+              "30Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1075m",
+              "28Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:41:47Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2120m",
+              "183Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1934m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "40m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "128m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "43m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "94m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1078m",
+              "30Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1075m",
+              "28Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:41:58Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2128m",
+              "187Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2016m",
+              "70Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "45m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "145m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "48m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "106m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1061m",
+              "29Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1064m",
+              "29Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:42:08Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2075m",
+              "189Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1999m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "51m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "134m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "48m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "116m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1029m",
+              "30Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1040m",
+              "28Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:42:18Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2115m",
+              "189Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1923m",
+              "71Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "36m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "142m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "45m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "86m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1070m",
+              "31Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1065m",
+              "30Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:42:29Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2115m",
+              "189Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1923m",
+              "71Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "36m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "142m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "45m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "86m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1070m",
+              "31Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1065m",
+              "30Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:42:39Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2107m",
+              "186Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1973m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "48m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "144m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "49m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "106m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1070m",
+              "31Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1039m",
+              "29Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:42:49Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2059m",
+              "187Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1973m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "48m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "140m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "45m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "98m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1026m",
+              "31Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1032m",
+              "29Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:43:00Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2059m",
+              "187Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1973m",
+              "69Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "48m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "140m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "45m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "98m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1026m",
+              "31Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1032m",
+              "29Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:43:10Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2059m",
+              "186Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1952m",
+              "70Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "47m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "133m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "47m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "97m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r90-a",
+              "1033m",
+              "31Mi"
+            ],
+            [
+              "probe-g3r90-b",
+              "1038m",
+              "29Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:43:20Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2059m",
+              "186Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1975m",
+              "71Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "44m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "126m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "19m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "103m",
+              "7Mi"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        "TIME                   TYPE      REASON                         OBJECT                                       MESSAGE",
+        "2026-12-24T08:34:44Z   Normal    Scheduled                      miniplay-migrate-zb79l                       Successfully assigned miniplay/miniplay-migrate-zb79l to miniplay-diag-control-plane",
+        "2026-12-24T08:34:44Z   Normal    SuccessfulCreate               miniplay-migrate                             Created pod: miniplay-migrate-zb79l",
+        "2026-12-24T08:34:44Z   Normal    Started                        miniplay-migrate-zb79l                       Container started",
+        "2026-12-24T08:34:44Z   Normal    Created                        miniplay-migrate-zb79l                       Container created",
+        "2026-12-24T08:34:44Z   Normal    Pulled                         miniplay-migrate-zb79l                       Container image \"miniplay/migrate:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-score-svc                           Scaled up replica set miniplay-score-svc-6988678599 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-leaderboard-svc-7b998666cd          Created pod: miniplay-leaderboard-svc-7b998666cd-6g6xb",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-stats-worker                        Scaled up replica set miniplay-stats-worker-648c9c668 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-stats-worker-648c9c668              Created pod: miniplay-stats-worker-648c9c668-m5sl9",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-score-svc-6988678599                Created pod: miniplay-score-svc-6988678599-zllxk",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-outbox-publisher                    Scaled up replica set miniplay-outbox-publisher-66df4d9d66 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-gateway-6c9c576555                  Created pod: miniplay-gateway-6c9c576555-q7pql",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-gateway                             Scaled up replica set miniplay-gateway-6c9c576555 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-outbox-publisher-66df4d9d66         Created pod: miniplay-outbox-publisher-66df4d9d66-g6m95",
+        "2026-12-24T08:34:47Z   Normal    Completed                      miniplay-migrate                             Job completed",
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-leaderboard-svc                     Scaled up replica set miniplay-leaderboard-svc-7b998666cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-session-svc-778d8d54cd-zrrbt        Container image \"miniplay/session-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-session-svc                         Scaled up replica set miniplay-session-svc-778d8d54cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container created",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-admin-svc-85bdb96887                Created pod: miniplay-admin-svc-85bdb96887-9snnq",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-admin-svc-85bdb96887-9snnq          Readiness probe failed: Get \"http://10.244.0.17:8084/health\": dial tcp 10.244.0.17:8084: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-admin-svc-85bdb96887-9snnq          Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-admin-svc-85bdb96887-9snnq          Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-admin-svc-85bdb96887-9snnq          Container image \"miniplay/admin-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-session-svc-778d8d54cd-zrrbt        Container created",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-outbox-publisher-66df4d9d66-g6m95   Successfully assigned miniplay/miniplay-outbox-publisher-66df4d9d66-g6m95 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-outbox-publisher-66df4d9d66-g6m95   Container image \"miniplay/outbox-publisher:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container started",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Successfully assigned miniplay/miniplay-leaderboard-svc-7b998666cd-6g6xb to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-gateway-6c9c576555-q7pql            Container started",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-score-svc-6988678599-zllxk          Successfully assigned miniplay/miniplay-score-svc-6988678599-zllxk to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-score-svc-6988678599-zllxk          Container image \"miniplay/score-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-score-svc-6988678599-zllxk          Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-score-svc-6988678599-zllxk          Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-score-svc-6988678599-zllxk          Readiness probe failed: Get \"http://10.244.0.13:8082/health\": dial tcp 10.244.0.13:8082: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-gateway-6c9c576555-q7pql            Container created",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-admin-svc-85bdb96887-9snnq          Successfully assigned miniplay/miniplay-admin-svc-85bdb96887-9snnq to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Warning   FailedGetResourceMetric        miniplay-score-svc                           failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Warning   FailedComputeMetricsReplicas   miniplay-score-svc                           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-admin-svc                           Scaled up replica set miniplay-admin-svc-85bdb96887 from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-session-svc-778d8d54cd-zrrbt        Successfully assigned miniplay/miniplay-session-svc-778d8d54cd-zrrbt to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-leaderboard-svc-7b998666cd-6g6xb    Container image \"miniplay/leaderboard-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-session-svc-778d8d54cd-zrrbt        Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-session-svc-778d8d54cd-zrrbt        Readiness probe failed: Get \"http://10.244.0.16:8081/health\": dial tcp 10.244.0.16:8081: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-session-svc-778d8d54cd              Created pod: miniplay-session-svc-778d8d54cd-zrrbt",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Readiness probe failed: Get \"http://10.244.0.12:8083/health\": dial tcp 10.244.0.12:8083: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-stats-worker-648c9c668-m5sl9        Successfully assigned miniplay/miniplay-stats-worker-648c9c668-m5sl9 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-stats-worker-648c9c668-m5sl9        Container image \"miniplay/stats-worker:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-stats-worker-648c9c668-m5sl9        Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-stats-worker-648c9c668-m5sl9        Container started",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-gateway-6c9c576555-q7pql            Container image \"miniplay/gateway:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-gateway-6c9c576555-q7pql            Successfully assigned miniplay/miniplay-gateway-6c9c576555-q7pql to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-a                                   Successfully assigned miniplay/probe-g1-a to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-a                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-a                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-a                                   Container started",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-b                                   Successfully assigned miniplay/probe-g1-b to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-b                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-b                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-b                                   Container started",
+        "2026-12-24T08:37:51Z   Normal    Scheduled                      probe-g3r60-b                                Successfully assigned miniplay/probe-g3r60-b to miniplay-diag-control-plane",
+        "2026-12-24T08:37:51Z   Normal    Scheduled                      probe-g3r60-a                                Successfully assigned miniplay/probe-g3r60-a to miniplay-diag-control-plane",
+        "2026-12-24T08:37:51Z   Normal    Created                        probe-g3r60-a                                Container created",
+        "2026-12-24T08:37:51Z   Normal    Pulled                         probe-g3r60-a                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:52Z   Normal    Started                        probe-g3r60-b                                Container started",
+        "2026-12-24T08:37:52Z   Normal    Pulled                         probe-g3r60-b                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:52Z   Normal    Created                        probe-g3r60-b                                Container created",
+        "2026-12-24T08:37:52Z   Normal    Started                        probe-g3r60-a                                Container started",
+        "2026-12-24T08:40:36Z   Normal    Scheduled                      probe-g3r90-a                                Successfully assigned miniplay/probe-g3r90-a to miniplay-diag-control-plane",
+        "2026-12-24T08:40:36Z   Normal    Pulled                         probe-g3r90-a                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:40:36Z   Normal    Created                        probe-g3r90-a                                Container created",
+        "2026-12-24T08:40:36Z   Normal    Started                        probe-g3r90-a                                Container started",
+        "2026-12-24T08:40:36Z   Normal    Scheduled                      probe-g3r90-b                                Successfully assigned miniplay/probe-g3r90-b to miniplay-diag-control-plane",
+        "2026-12-24T08:40:36Z   Normal    Pulled                         probe-g3r90-b                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:40:36Z   Normal    Created                        probe-g3r90-b                                Container created",
+        "2026-12-24T08:40:36Z   Normal    Started                        probe-g3r90-b                                Container started"
+      ],
+      "hpa_after": {
+        "miniplay-score-svc": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-24T08:34:48Z",
+              "message": "recommended size matches current size",
+              "reason": "ReadyForNewScale",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the desired count is within the acceptable range",
+              "reason": "DesiredWithinRange",
+              "status": "False",
+              "type": "ScalingLimited"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 63,
+                  "averageValue": "126m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 1,
+          "desiredReplicas": 1,
+          "observedGeneration": 1
+        }
+      },
+      "evaluation": {
+        "rule": "R1",
+        "live_connect_errors": 0,
+        "runs_started": 13502,
+        "error_share": 0.0,
+        "detail_kinds": {
+          "connection_level": 0,
+          "http_status": 0,
+          "unclassified": 0
+        },
+        "oom_killed": []
+      },
+      "reports_missing": [],
+      "scale_check": {
+        "score_svc_replicas": "1",
+        "hpa_desired": 1,
+        "successful_rescale_event": false,
+        "score_svc_peak_millicores": 145,
+        "live_connect_error_share": 0.0,
+        "gateway": {
+          "restarts_before": 0,
+          "restarts_after": 0,
+          "oom_killed_in_window": false
+        }
+      }
+    },
+    "hpa_120": {
+      "label": "g3r120",
+      "total_rate": 120,
+      "per_pod_rate": 60.0,
+      "duration_s": 150,
+      "start": "2026-12-24T08:43:21Z",
+      "end": "2026-12-24T08:46:06Z",
+      "probe_phases": {
+        "probe-g3r120-a": "Succeeded",
+        "probe-g3r120-b": "Succeeded"
+      },
+      "probe_reports": {
+        "probe-g3r120-a": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 60,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.304486448,
+          "results": {
+            "live_rank_frame": {
+              "count": 9001,
+              "p50Ms": 42.657,
+              "p95Ms": 109.969,
+              "p99Ms": 169.163,
+              "maxMs": 407.705,
+              "errors": 0
+            },
+            "score": {
+              "count": 9001,
+              "p50Ms": 21.925,
+              "p95Ms": 75.334,
+              "p99Ms": 127.251,
+              "maxMs": 324.242,
+              "status": {
+                "200": 9001
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 9001,
+              "p50Ms": 3.511,
+              "p95Ms": 33.037,
+              "p99Ms": 62.714,
+              "maxMs": 164.144,
+              "status": {
+                "200": 9001
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 9001,
+              "p50Ms": 1.766,
+              "p95Ms": 22.304,
+              "p99Ms": 43.843,
+              "maxMs": 118.35,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 9001,
+          "watcherFrames": 0
+        },
+        "probe-g3r120-b": {
+          "config": {
+            "boardRatePerSecond": 0,
+            "cpus": 11,
+            "durationSeconds": 150,
+            "frameTimeoutSeconds": 15,
+            "gateway": "http://miniplay-gateway.miniplay.svc.cluster.local:8080",
+            "goVersion": "go1.27.5",
+            "hits": 12,
+            "ratePerSecond": 60,
+            "watchers": 0
+          },
+          "elapsedSeconds": 160.250473907,
+          "results": {
+            "live_rank_frame": {
+              "count": 9001,
+              "p50Ms": 43.014,
+              "p95Ms": 109.108,
+              "p99Ms": 164.425,
+              "maxMs": 361.968,
+              "errors": 0
+            },
+            "score": {
+              "count": 9001,
+              "p50Ms": 21.77,
+              "p95Ms": 77.77,
+              "p99Ms": 119.699,
+              "maxMs": 313.63,
+              "status": {
+                "200": 9001
+              },
+              "errors": 0
+            },
+            "session": {
+              "count": 9001,
+              "p50Ms": 3.557,
+              "p95Ms": 34.704,
+              "p99Ms": 64.404,
+              "maxMs": 277.944,
+              "status": {
+                "200": 9001
+              },
+              "errors": 0
+            },
+            "start_lag": {
+              "count": 9001,
+              "p50Ms": 1.818,
+              "p95Ms": 22.62,
+              "p99Ms": 44.243,
+              "maxMs": 120.266,
+              "errors": 0
+            }
+          },
+          "scheduledRuns": 9001,
+          "watcherFrames": 0
+        }
+      },
+      "live_connect_combined": {
+        "errors": 0,
+        "errorDetails": {}
+      },
+      "pods_before": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        }
+      },
+      "pods_after": {
+        "miniplay-admin-svc-85bdb96887-9snnq": {
+          "deployment": "admin-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-gateway-6c9c576555-q7pql": {
+          "deployment": "gateway",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "512Mi"
+        },
+        "miniplay-leaderboard-svc-7b998666cd-6g6xb": {
+          "deployment": "leaderboard-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-outbox-publisher-66df4d9d66-g6m95": {
+          "deployment": "outbox-publisher",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "miniplay-score-svc-6988678599-5sb6b": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-score-svc-6988678599-zllxk": {
+          "deployment": "score-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "192Mi"
+        },
+        "miniplay-session-svc-778d8d54cd-zrrbt": {
+          "deployment": "session-svc",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "128Mi"
+        },
+        "miniplay-stats-worker-648c9c668-m5sl9": {
+          "deployment": "stats-worker",
+          "phase": "Running",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": "96Mi"
+        },
+        "probe-g3r120-a": {
+          "deployment": "probe-g3r120-a",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        },
+        "probe-g3r120-b": {
+          "deployment": "probe-g3r120-b",
+          "phase": "Succeeded",
+          "restart_count": 0,
+          "last_terminated": null,
+          "memory_limit": null
+        }
+      },
+      "top_samples": [
+        {
+          "at": "2026-12-24T08:43:21Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2059m",
+              "186Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1975m",
+              "71Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "44m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "126m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "19m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "103m",
+              "7Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:43:31Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2059m",
+              "186Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1975m",
+              "71Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "44m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "126m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "19m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "103m",
+              "7Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:43:41Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1406m",
+              "178Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "849m",
+              "35Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "26m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "20m",
+              "13Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "13m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "41m",
+              "7Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "213m",
+              "34Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "225m",
+              "35Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:43:52Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1328m",
+              "213Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1263m",
+              "87Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "17m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "108m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "52m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "85m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1169m",
+              "36Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1136m",
+              "36Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:44:02Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "1328m",
+              "213Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1263m",
+              "87Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "17m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "108m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "52m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "85m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1169m",
+              "36Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1136m",
+              "36Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:44:12Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2207m",
+              "245Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2055m",
+              "88Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "75m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "192m",
+              "14Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "52m",
+              "8Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "85m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1045m",
+              "37Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1044m",
+              "37Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:44:23Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2150m",
+              "247Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2070m",
+              "88Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "73m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "9m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "185m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "63m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "130m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1054m",
+              "37Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1042m",
+              "36Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:44:33Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2139m",
+              "249Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2031m",
+              "87Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "76m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "191m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "63m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "135m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1036m",
+              "38Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1013m",
+              "39Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:44:43Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2139m",
+              "249Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2031m",
+              "87Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "76m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "191m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "63m",
+              "9Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "135m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1036m",
+              "38Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1013m",
+              "39Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:44:54Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2109m",
+              "251Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "1963m",
+              "87Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "86m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "191m",
+              "16Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "67m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "139m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "983m",
+              "40Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "981m",
+              "38Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:45:04Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2256m",
+              "253Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2060m",
+              "88Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "72m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "188m",
+              "16Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "58m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "145m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1017m",
+              "38Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1072m",
+              "37Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:45:14Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2256m",
+              "253Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2060m",
+              "88Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "72m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "2m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "188m",
+              "16Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "58m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "145m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1017m",
+              "38Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1072m",
+              "37Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:45:24Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "2m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2315m",
+              "252Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2189m",
+              "87Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "64m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "169m",
+              "16Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "61m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "152m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1085m",
+              "37Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1072m",
+              "37Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:45:35Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2311m",
+              "253Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2207m",
+              "88Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "69m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "175m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "58m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "146m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1079m",
+              "38Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1081m",
+              "38Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:45:45Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2311m",
+              "253Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2207m",
+              "88Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "69m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "175m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "58m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "146m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1079m",
+              "38Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1081m",
+              "38Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:45:55Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2279m",
+              "251Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2164m",
+              "86Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "68m",
+              "8Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "172m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "62m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "135m",
+              "8Mi"
+            ],
+            [
+              "probe-g3r120-a",
+              "1117m",
+              "37Mi"
+            ],
+            [
+              "probe-g3r120-b",
+              "1090m",
+              "37Mi"
+            ]
+          ]
+        },
+        {
+          "at": "2026-12-24T08:46:06Z",
+          "top": [
+            [
+              "miniplay-admin-svc-85bdb96887-9snnq",
+              "1m",
+              "3Mi"
+            ],
+            [
+              "miniplay-gateway-6c9c576555-q7pql",
+              "2244m",
+              "251Mi"
+            ],
+            [
+              "miniplay-leaderboard-svc-7b998666cd-6g6xb",
+              "2114m",
+              "85Mi"
+            ],
+            [
+              "miniplay-outbox-publisher-66df4d9d66-g6m95",
+              "64m",
+              "7Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-5sb6b",
+              "1m",
+              "2Mi"
+            ],
+            [
+              "miniplay-score-svc-6988678599-zllxk",
+              "166m",
+              "15Mi"
+            ],
+            [
+              "miniplay-session-svc-778d8d54cd-zrrbt",
+              "44m",
+              "10Mi"
+            ],
+            [
+              "miniplay-stats-worker-648c9c668-m5sl9",
+              "157m",
+              "8Mi"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        "2026-12-24T08:34:47Z   Normal    ScalingReplicaSet              miniplay-gateway                             Scaled up replica set miniplay-gateway-6c9c576555 from 0 to 1",
+        "2026-12-24T08:34:47Z   Normal    SuccessfulCreate               miniplay-gateway-6c9c576555                  Created pod: miniplay-gateway-6c9c576555-q7pql",
+        "2026-12-24T08:34:48Z   Warning   FailedComputeMetricsReplicas   miniplay-score-svc                           invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-admin-svc-85bdb96887-9snnq          Container started",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Successfully assigned miniplay/miniplay-leaderboard-svc-7b998666cd-6g6xb to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-gateway-6c9c576555-q7pql            Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-gateway-6c9c576555-q7pql            Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-gateway-6c9c576555-q7pql            Container image \"miniplay/gateway:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-gateway-6c9c576555-q7pql            Successfully assigned miniplay/miniplay-gateway-6c9c576555-q7pql to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-leaderboard-svc-7b998666cd-6g6xb    Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-leaderboard-svc-7b998666cd-6g6xb    Readiness probe failed: Get \"http://10.244.0.12:8083/health\": dial tcp 10.244.0.12:8083: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-outbox-publisher-66df4d9d66-g6m95   Successfully assigned miniplay/miniplay-outbox-publisher-66df4d9d66-g6m95 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-outbox-publisher-66df4d9d66-g6m95   Container image \"miniplay/outbox-publisher:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-outbox-publisher-66df4d9d66-g6m95   Container started",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-admin-svc                           Scaled up replica set miniplay-admin-svc-85bdb96887 from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-admin-svc-85bdb96887                Created pod: miniplay-admin-svc-85bdb96887-9snnq",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-admin-svc-85bdb96887-9snnq          Successfully assigned miniplay/miniplay-admin-svc-85bdb96887-9snnq to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-admin-svc-85bdb96887-9snnq          Container image \"miniplay/admin-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-stats-worker-648c9c668-m5sl9        Container started",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-stats-worker-648c9c668-m5sl9        Container created",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-leaderboard-svc-7b998666cd-6g6xb    Container image \"miniplay/leaderboard-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-score-svc-6988678599-zllxk          Successfully assigned miniplay/miniplay-score-svc-6988678599-zllxk to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-score-svc-6988678599-zllxk          Container image \"miniplay/score-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-score-svc-6988678599-zllxk          Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-score-svc-6988678599-zllxk          Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-score-svc-6988678599-zllxk          Readiness probe failed: Get \"http://10.244.0.13:8082/health\": dial tcp 10.244.0.13:8082: connect: connection refused",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-admin-svc-85bdb96887-9snnq          Readiness probe failed: Get \"http://10.244.0.17:8084/health\": dial tcp 10.244.0.17:8084: connect: connection refused",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-stats-worker-648c9c668-m5sl9        Container image \"miniplay/stats-worker:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-stats-worker-648c9c668-m5sl9        Successfully assigned miniplay/miniplay-stats-worker-648c9c668-m5sl9 to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Warning   FailedGetResourceMetric        miniplay-score-svc                           failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-admin-svc-85bdb96887-9snnq          Container created",
+        "2026-12-24T08:34:48Z   Normal    ScalingReplicaSet              miniplay-session-svc                         Scaled up replica set miniplay-session-svc-778d8d54cd from 0 to 1",
+        "2026-12-24T08:34:48Z   Normal    SuccessfulCreate               miniplay-session-svc-778d8d54cd              Created pod: miniplay-session-svc-778d8d54cd-zrrbt",
+        "2026-12-24T08:34:48Z   Normal    Scheduled                      miniplay-session-svc-778d8d54cd-zrrbt        Successfully assigned miniplay/miniplay-session-svc-778d8d54cd-zrrbt to miniplay-diag-control-plane",
+        "2026-12-24T08:34:48Z   Normal    Pulled                         miniplay-session-svc-778d8d54cd-zrrbt        Container image \"miniplay/session-svc:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:34:48Z   Normal    Created                        miniplay-session-svc-778d8d54cd-zrrbt        Container created",
+        "2026-12-24T08:34:48Z   Normal    Started                        miniplay-session-svc-778d8d54cd-zrrbt        Container started",
+        "2026-12-24T08:34:48Z   Warning   Unhealthy                      miniplay-session-svc-778d8d54cd-zrrbt        Readiness probe failed: Get \"http://10.244.0.16:8081/health\": dial tcp 10.244.0.16:8081: connect: connection refused",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-b                                   Successfully assigned miniplay/probe-g1-b to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-a                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-b                                   Container started",
+        "2026-12-24T08:35:08Z   Normal    Created                        probe-g1-b                                   Container created",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-b                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:35:08Z   Normal    Started                        probe-g1-a                                   Container started",
+        "2026-12-24T08:35:08Z   Normal    Scheduled                      probe-g1-a                                   Successfully assigned miniplay/probe-g1-a to miniplay-diag-control-plane",
+        "2026-12-24T08:35:08Z   Normal    Pulled                         probe-g1-a                                   Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:51Z   Normal    Scheduled                      probe-g3r60-a                                Successfully assigned miniplay/probe-g3r60-a to miniplay-diag-control-plane",
+        "2026-12-24T08:37:51Z   Normal    Pulled                         probe-g3r60-a                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:51Z   Normal    Created                        probe-g3r60-a                                Container created",
+        "2026-12-24T08:37:51Z   Normal    Scheduled                      probe-g3r60-b                                Successfully assigned miniplay/probe-g3r60-b to miniplay-diag-control-plane",
+        "2026-12-24T08:37:52Z   Normal    Pulled                         probe-g3r60-b                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:37:52Z   Normal    Created                        probe-g3r60-b                                Container created",
+        "2026-12-24T08:37:52Z   Normal    Started                        probe-g3r60-a                                Container started",
+        "2026-12-24T08:37:52Z   Normal    Started                        probe-g3r60-b                                Container started",
+        "2026-12-24T08:40:36Z   Normal    Started                        probe-g3r90-b                                Container started",
+        "2026-12-24T08:40:36Z   Normal    Scheduled                      probe-g3r90-a                                Successfully assigned miniplay/probe-g3r90-a to miniplay-diag-control-plane",
+        "2026-12-24T08:40:36Z   Normal    Pulled                         probe-g3r90-a                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:40:36Z   Normal    Created                        probe-g3r90-a                                Container created",
+        "2026-12-24T08:40:36Z   Normal    Started                        probe-g3r90-a                                Container started",
+        "2026-12-24T08:40:36Z   Normal    Scheduled                      probe-g3r90-b                                Successfully assigned miniplay/probe-g3r90-b to miniplay-diag-control-plane",
+        "2026-12-24T08:40:36Z   Normal    Pulled                         probe-g3r90-b                                Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:40:36Z   Normal    Created                        probe-g3r90-b                                Container created",
+        "2026-12-24T08:43:21Z   Normal    Scheduled                      probe-g3r120-b                               Successfully assigned miniplay/probe-g3r120-b to miniplay-diag-control-plane",
+        "2026-12-24T08:43:21Z   Normal    Scheduled                      probe-g3r120-a                               Successfully assigned miniplay/probe-g3r120-a to miniplay-diag-control-plane",
+        "2026-12-24T08:43:21Z   Normal    Created                        probe-g3r120-b                               Container created",
+        "2026-12-24T08:43:21Z   Normal    Pulled                         probe-g3r120-b                               Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:43:21Z   Normal    Started                        probe-g3r120-a                               Container started",
+        "2026-12-24T08:43:21Z   Normal    Created                        probe-g3r120-a                               Container created",
+        "2026-12-24T08:43:21Z   Normal    Pulled                         probe-g3r120-a                               Container image \"miniplay/load-probe:diag-20261224\" already present on machine and can be accessed by the pod",
+        "2026-12-24T08:43:21Z   Normal    Started                        probe-g3r120-b                               Container started",
+        "2026-12-24T08:44:04Z   Normal    ScalingReplicaSet              miniplay-score-svc                           Scaled up replica set miniplay-score-svc-6988678599 from 1 to 2",
+        "2026-12-24T08:44:04Z   Normal    SuccessfulRescale              miniplay-score-svc                           New size: 2; reason: cpu resource utilization (percentage of request) above target",
+        "2026-12-24T08:44:04Z   Normal    SuccessfulCreate               miniplay-score-svc-6988678599                Created pod: miniplay-score-svc-6988678599-5sb6b",
+        "2026-12-24T08:44:04Z   Normal    Scheduled                      miniplay-score-svc-6988678599-5sb6b          Successfully assigned miniplay/miniplay-score-svc-6988678599-5sb6b to miniplay-diag-control-plane",
+        "2026-12-24T08:44:05Z   Warning   Unhealthy                      miniplay-score-svc-6988678599-5sb6b          Readiness probe failed: Get \"http://10.244.0.26:8082/health\": dial tcp 10.244.0.26:8082: connect: connection refused",
+        "2026-12-24T08:44:05Z   Normal    Started                        miniplay-score-svc-6988678599-5sb6b          Container started",
+        "2026-12-24T08:44:05Z   Normal    Created                        miniplay-score-svc-6988678599-5sb6b          Container created",
+        "2026-12-24T08:44:05Z   Normal    Pulled                         miniplay-score-svc-6988678599-5sb6b          Container image \"miniplay/score-svc:diag-20261224\" already present on machine and can be accessed by the pod"
+      ],
+      "hpa_after": {
+        "miniplay-score-svc": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-24T08:34:48Z",
+              "message": "recommended size matches current size",
+              "reason": "ReadyForNewScale",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:35:03Z",
+              "message": "the desired count is within the acceptable range",
+              "reason": "DesiredWithinRange",
+              "status": "False",
+              "type": "ScalingLimited"
+            },
+            {
+              "lastTransitionTime": "2026-12-24T08:44:04Z",
+              "message": "the HPA controller did not scale the workload to zero",
+              "reason": "NotScaledToZero",
+              "status": "False",
+              "type": "ScaledToZero"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 41,
+                  "averageValue": "83m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 2,
+          "desiredReplicas": 2,
+          "lastScaleTime": "2026-12-24T08:44:04Z",
+          "observedGeneration": 1
+        }
+      },
+      "evaluation": {
+        "rule": "R1",
+        "live_connect_errors": 0,
+        "runs_started": 18002,
+        "error_share": 0.0,
+        "detail_kinds": {
+          "connection_level": 0,
+          "http_status": 0,
+          "unclassified": 0
+        },
+        "oom_killed": []
+      },
+      "reports_missing": [],
+      "scale_check": {
+        "score_svc_replicas": "2",
+        "hpa_desired": 2,
+        "successful_rescale_event": true,
+        "score_svc_peak_millicores": 192,
+        "live_connect_error_share": 0.0,
+        "gateway": {
+          "restarts_before": 0,
+          "restarts_after": 0,
+          "oom_killed_in_window": false
+        }
+      }
+    }
+  },
+  "scope": "One laptop, one kind node, load generator on the same machine, synthetic users. Not a capacity or production result.",
+  "setup": {
+    "hpa_scaling_active_before_rung": true,
+    "hpa_before": {
+      "miniplay-score-svc": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-24T08:34:48Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-24T08:35:03Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-24T08:35:03Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "4m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 1,
+        "desiredReplicas": 1,
+        "observedGeneration": 1
+      }
+    },
+    "metrics_server_manifest": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml",
+    "versions": {
+      "kind": "kind v0.33.0 go1.27.0 darwin/arm64",
+      "kubectl": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"34\",\n    \"gitVersion\": \"v1.34.1\",\n    \"gitCommit\": \"93248f9ae092f571eb870b7664c534bfc7d00f03\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2025-09-09T19:44:50Z\",\n    \"goVersion\": \"go1.24.6\",\n    \"compiler\": \"gc\",\n    \"platform\": \"darwin/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.7.1\"\n}",
+      "helm": "v4.3.3+gcd79a89",
+      "node": "v1.37.0"
+    },
+    "images": {
+      "gateway": "c1a3f8a58215",
+      "session-svc": "aa71342a4392",
+      "score-svc": "056be762f882",
+      "leaderboard-svc": "292058908392",
+      "admin-svc": "f6a99013d745",
+      "outbox-publisher": "b8945249a70a",
+      "stats-worker": "439efcc3469e",
+      "migrate": "b2736a6adb3b",
+      "load-probe": "f85ecc25f7c5"
+    }
+  },
+  "gateway_memory_limit_applied": {
+    "miniplay-gateway-6c9c576555-q7pql": "512Mi"
+  },
+  "result": {
+    "verdict": "supported",
+    "G1": {
+      "holds": true,
+      "restarts_before": 0,
+      "restarts_after": 0,
+      "oom_killed_in_window": false
+    },
+    "G2": {
+      "holds": true,
+      "live_connect_errors": 0,
+      "runs_started": 9002
+    },
+    "G3": {
+      "holds": true,
+      "score_errors": 0,
+      "score_attempts": 9002
+    },
+    "score_svc_peak_millicores": 112
+  },
+  "scale_event": true,
+  "cluster_deleted": true,
+  "free_disk_gib_end": 55.18,
+  "finished_at": "2026-12-24T08:46:08Z"
+}

@@ -1,0 +1,14 @@
+{
+  "protocol": "docs/KIND_LIVE_SOCKET_DIAGNOSTIC_PROTOCOL.md",
+  "protocol_sha256": "35d0b368d83d6d296cce7b51cbf1f6782643dc179856b6458afc5aaaf74d73b2",
+  "project_commit": "c6722ca7ee0e176b700fd9bcd33ddacc9b79def4",
+  "tree_clean_except_untracked": true,
+  "started_at": "2026-12-24T08:09:29Z",
+  "free_disk_gib_start": 56.59,
+  "phases": {},
+  "scope": "Unscored diagnostic on one laptop, one kind node, load generator on the same machine, synthetic users. Not a capacity or production result.",
+  "invalid_reason": "setup: kind load docker-image --name miniplay-diag postgres:16 exited 1: Image: \"postgres:16\" with ID \"sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d\" not yet present on node \"miniplay-diag-control-plane\", loading...\nERROR: failed to load image: command \"docker exec --privileged -i miniplay-diag-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -\" failed with error: exit status 1\n\nCommand Output: ctr: content digest sha256:75adc2a65806c96bc0e59030230bfe3f1c1b0d6d8f8181a8913e2b8b53bdc166: not found\n",
+  "cluster_deleted": true,
+  "free_disk_gib_end": 57.34,
+  "finished_at": "2026-12-24T08:10:18Z"
+}

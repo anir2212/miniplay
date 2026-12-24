@@ -1,6 +1,6 @@
 # One image per Go command: docker build -f deploy/Dockerfile --build-arg SERVICE=score-svc .
-# The gateway variant built locally on 11 November 2026. Other service variants,
-# the CI matrix and a cluster install have not run; see RESULTS.md.
+# All eight service variants have local contents smokes and build in CI; images ran
+# on local kind clusters on 11 and 24 December 2026. Nothing is pushed; see RESULTS.md.
 ARG GO_IMAGE=golang:1.27-alpine
 ARG NODE_IMAGE=node:26-alpine
 ARG RUNTIME_IMAGE=alpine:3.22

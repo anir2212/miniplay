@@ -1,0 +1,102 @@
+# Disposable in-cluster dependencies for local kind checks only. No persistence,
+# no authentication beyond a local-only database password, one replica each.
+# values-kind.yaml expects Kafka at redpanda.miniplay-deps.svc.cluster.local:9092,
+# so the Kafka Service keeps that name. Used by scripts/kind_live_socket_diag.py.
+apiVersion: v1
+kind: Namespace
+metadata: {name: miniplay-deps}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: postgres, namespace: miniplay-deps}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: postgres
+          image: postgres:16
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: POSTGRES_USER, value: miniplay}
+            - {name: POSTGRES_PASSWORD, value: local-kind-only}
+            - {name: POSTGRES_DB, value: miniplay}
+          ports: [{containerPort: 5432}]
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "miniplay", "-d", "miniplay"]}
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: miniplay-deps}
+spec:
+  selector: {app: postgres}
+  ports: [{port: 5432, targetPort: 5432}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: redis, namespace: miniplay-deps}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: redis
+          image: redis:7.4-alpine
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 6379}]
+          readinessProbe:
+            exec: {command: ["redis-cli", "ping"]}
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, namespace: miniplay-deps}
+spec:
+  selector: {app: redis}
+  ports: [{port: 6379, targetPort: 6379}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: kafka, namespace: miniplay-deps}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: kafka}}
+  template:
+    metadata: {labels: {app: kafka}}
+    spec:
+      # Service links would inject variables the image might read as settings.
+      enableServiceLinks: false
+      containers:
+        - name: kafka
+          image: apache/kafka:3.9.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: KAFKA_NODE_ID, value: "1"}
+            - {name: KAFKA_PROCESS_ROLES, value: "broker,controller"}
+            - {name: KAFKA_CONTROLLER_QUORUM_VOTERS, value: "1@localhost:9093"}
+            - {name: KAFKA_CONTROLLER_LISTENER_NAMES, value: CONTROLLER}
+            - {name: KAFKA_LISTENERS, value: "PLAINTEXT://:9092,CONTROLLER://:9093"}
+            - {name: KAFKA_ADVERTISED_LISTENERS, value: "PLAINTEXT://redpanda.miniplay-deps.svc.cluster.local:9092"}
+            - {name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP, value: "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT"}
+            - {name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR, value: "1"}
+            - {name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR, value: "1"}
+            - {name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR, value: "1"}
+            - {name: KAFKA_AUTO_CREATE_TOPICS_ENABLE, value: "false"}
+          ports: [{containerPort: 9092}]
+          readinessProbe:
+            tcpSocket: {port: 9092}
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redpanda, namespace: miniplay-deps}
+spec:
+  selector: {app: kafka}
+  ports: [{port: 9092, targetPort: 9092}]

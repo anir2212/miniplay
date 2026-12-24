@@ -33,7 +33,11 @@ gateway:
   serviceType: ClusterIP
   resources:
     requests: {cpu: 100m, memory: 64Mi}
-    limits: {memory: 128Mi}
+    # Every proxied live-board socket holds memory in the gateway. On 24 December
+    # 2026 a 128Mi gateway restarted four times at about 60 runs/s on kind, the last
+    # termination OOMKilled; 512Mi ran the same rung and 120 runs/s with no restart.
+    # See RESULTS.md.
+    limits: {memory: 512Mi}
   # Name of a kubernetes.io/tls Secret. Empty leaves the gateway on plain HTTP inside
   # the cluster, so terminate TLS in front of it before any non-local use: the admin
   # token and run tokens must not cross a real network in the clear. Keep keys out of
