@@ -84,6 +84,29 @@ jobs:
       - name: Game-start smoke test in Chrome
         run: npm run test:e2e
 
+  flutter:
+    runs-on: ubuntu-latest
+    env:
+      # The release the recorded Flutter checks used (RESULTS.md).
+      FLUTTER_VERSION: "3.44.1"
+    defaults:
+      run:
+        working-directory: flutter_host
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Flutter
+        working-directory: .
+        run: |
+          curl -fsSL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
+            | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter --disable-analytics
+      - run: flutter pub get --enforce-lockfile
+      - name: Static analysis
+        run: flutter analyze
+      - name: Bridge parser tests
+        run: flutter test
+
   chart:
     runs-on: ubuntu-latest
     steps:
