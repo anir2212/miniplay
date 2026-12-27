@@ -37,7 +37,7 @@ The two full-stack Python checkers use an ignored local `.toolchain/go/bin/go` w
 
 ## Run locally
 
-You need Go (version in go.mod), Node.js, Flutter SDK; PostgreSQL, Kafka, and Redis for the full service path.
+You need Go (version in go.mod), Node.js, Flutter SDK 3.44 (later releases deprecate `package:flutter/material.dart`, which `flutter analyze` then reports as an issue); PostgreSQL, Kafka, and Redis for the full service path.
 
 ```sh
 go test ./...
